@@ -11,9 +11,10 @@ use Ulams\Settings\Models\Setting;
 use Ulams\Settings\Tests\TestCase;
 
 /**
- * The tenant default language is the public setting `global.language`: en, pl or zh. The learner web app
- * falls back to English for any other code without saying so, so the settings API refuses it. The setting
- * lives in the tenant's own database and is written through the existing admin endpoints (admin role only).
+ * The tenant default language is the public setting `global.language`: en, pl, zh, pt or es, two-letter codes
+ * only. The learner web app falls back to English for any other code without saying so, so the settings API
+ * refuses it. The setting lives in the tenant's own database and is written through the existing admin
+ * endpoints (admin role only).
  */
 class DefaultLanguageTest extends TestCase
 {
@@ -39,7 +40,7 @@ class DefaultLanguageTest extends TestCase
     #[Test]
     public function testCreatesTheDefaultLanguageAndPublishesIt(): void
     {
-        foreach (['en', 'pl', 'zh'] as $code) {
+        foreach (['en', 'pl', 'zh', 'pt', 'es'] as $code) {
             Setting::query()->where(['group' => 'global', 'key' => 'language'])->delete();
             $this->actingAs($this->admin, 'api')->postJson('/api/admin/settings', $this->payload($code))->assertOk();
             $this->getJson('/api/settings')->assertOk()->assertJsonPath('data.global.language', $code);
@@ -49,7 +50,7 @@ class DefaultLanguageTest extends TestCase
     #[Test]
     public function testRefusesALanguageTheLearnerAppDoesNotKnow(): void
     {
-        foreach (['de', 'PL', 'pl-PL', 'Polish', ''] as $code) {
+        foreach (['de', 'PL', 'pl-PL', 'Polish', '', 'pt-BR', 'es-419', 'PT', 'Spanish', 'Português'] as $code) {
             $this->actingAs($this->admin, 'api')->postJson('/api/admin/settings', $this->payload($code))->assertUnprocessable();
         }
         $this->assertSame(0, Setting::query()->where(['group' => 'global', 'key' => 'language'])->count());

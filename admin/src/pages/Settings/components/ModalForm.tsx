@@ -218,7 +218,7 @@ export const SettingsModalForm: React.FC<{
                   label={<FormattedMessage id="Settings.defaultLanguage" />}
                   tooltip={intl.formatMessage({ id: 'Settings.defaultLanguage.help' })}
                   allowClear={false}
-                  options={['en', 'pl', 'zh'].map((code) => ({
+                  options={['en', 'pl', 'zh', 'pt', 'es'].map((code) => ({
                     value: code,
                     label: intl.formatMessage({ id: `Settings.defaultLanguage.${code}` }),
                   }))}
