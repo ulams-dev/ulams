@@ -145,6 +145,14 @@ describe("applying the profile to the lesson", () => {
     expect(validateDocument(node)).toEqual([]);
   });
 
+  it("keeps the parts valid in every interface language", () => {
+    for (const locale of ["pt", "es"] as const) {
+      const node = proseNode(MD, {}, STRUGGLING, locale);
+      expect(node).toMatchObject({ component: "ProseSteps", props: { locale } });
+      expect(validateDocument(node), locale).toEqual([]);
+    }
+  });
+
   it("leaves a reading with fewer than two sections, or more than twelve, whole", () => {
     expect(doc(reading("## One\n\nonly"), STRUGGLING).children![0]!.component).toBe("Prose");
     const many = Array.from({ length: 13 }, (_, i) => `## S${i}\n\ntext`).join("\n\n");

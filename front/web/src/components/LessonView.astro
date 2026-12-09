@@ -9,6 +9,7 @@
 import Icon from "@ulams/ui/components/Icon.astro";
 import WhyThis from "@ulams/ui/components/WhyThis.astro";
 import { uiStrings, type UiLocale } from "@ulams/ui/i18n";
+import { langTag } from "@ulams/ui/training-strings";
 import type { PresentationState } from "@ulams/sdk";
 import { hasSuggestion } from "../lib/presentation.ts";
 
@@ -26,7 +27,7 @@ const { state, courseId, locale, next, part, saved = null } = Astro.props;
 const t = uiStrings(locale);
 const p = state.profile;
 const action = `/learn/${courseId}/presentation`;
-const lang = locale === "en" ? undefined : locale;
+const lang = locale === "en" ? undefined : langTag(locale);
 const groups = [
   { name: "density", legend: t.lessonViewDensity, options: [["comfortable", t.lessonViewComfortable], ["compact", t.lessonViewCompact]] },
   { name: "chunking", legend: t.lessonViewChunking, options: [["whole", t.lessonViewWhole], ["steps", t.lessonViewSteps]] },

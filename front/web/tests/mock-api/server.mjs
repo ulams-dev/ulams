@@ -30,6 +30,11 @@ const settingsByTenant = {
   // and the dark academy (nightsky theme) in Polish and Chinese
   nocpl: { ...nightskySettings, global: { ...nightskySettings.global, language: "pl" } },
   noczh: { ...nightskySettings, global: { ...nightskySettings.global, language: "zh" } },
+  // the same academies in Brazilian Portuguese and Latin American Spanish (ADR 0200)
+  portugues: { ...coffee.settings, global: { ...coffee.settings.global, language: "pt" } },
+  nocpt: { ...nightskySettings, global: { ...nightskySettings.global, language: "pt" } },
+  espanol: { ...coffee.settings, global: { ...coffee.settings.global, language: "es" } },
+  noces: { ...nightskySettings, global: { ...nightskySettings.global, language: "es" } },
   polski: { ...coffee.settings, global: { ...coffee.settings.global, language: "pl", accessibilityEmail: "dostepnosc@coffee.test", accessibilityUpdated: "2026-10-01", accessibilityNotes: "Nagrania z kursu o kawie nie mają jeszcze napisów.\n\nPracujemy nad tym." } },
 };
 // P5R-2: two academies with a logo, served by this mock (a PNG with alt text on the light theme, an SVG without alt on the dark one)
@@ -41,7 +46,7 @@ settingsByTenant.brandd = { ...nightskySettings, theme: { ...nightskySettings.th
 const program = fixture("coffee-program");
 // On these tenants the course has no language of its own, so the learner pages follow the tenant default
 // language (ADR 0106); on the others the course says "en" and the pages stay English.
-const LANGUAGELESS = new Set(["polski", "zhongwen", "nocpl", "noczh"]);
+const LANGUAGELESS = new Set(["polski", "zhongwen", "nocpl", "noczh", "portugues", "nocpt", "espanol", "noces"]);
 // "brandl" sells the course (price in minor units, as the real API returns it); every other mock academy gives it away
 const courseFor = (tenant, course) => {
   const base = LANGUAGELESS.has(tenant) ? { ...course, language: null } : course;

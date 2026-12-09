@@ -1,8 +1,8 @@
 /**
- * Interface text of the per-tenant accessibility statement (`/accessibility`) in English, Polish and
- * Simplified Chinese. The statement is a template: the academy's name and contact come from its public
- * settings, and the operator (the service provider under the European Accessibility Act) owns the facts.
- * `{name}` is replaced with the academy name.
+ * Interface text of the per-tenant accessibility statement (`/accessibility`) in English, Polish, Simplified
+ * Chinese, Brazilian Portuguese and Latin American Spanish. The statement is a template: the academy's name
+ * and contact come from its public settings, and the operator (the service provider under the European
+ * Accessibility Act) owns the facts. `{name}` is replaced with the academy name.
  */
 import type { TrainingLocale } from "./training-strings.ts";
 import { trainingLocale } from "./training-strings.ts";
@@ -58,7 +58,7 @@ const en: AccessibilityStrings = {
     "The Lesson view lets you change text spacing, show a reading in parts, switch to step by step navigation and open hints at the start of an exercise.",
     "Animation stops when your system asks for reduced motion.",
     "Status is always written out (for example “Overdue by 3 days”), never shown by colour alone.",
-    "The interface is available in English, Polish and Chinese; a course is shown in its own language.",
+    "The interface is available in English, Polish, Chinese, Portuguese (Brazil) and Spanish (Latin America); a course is shown in its own language.",
     "AI-generated help is labelled, explains why you see it and cites its sources.",
   ],
   limitsHeading: "Known limitations",
@@ -102,7 +102,7 @@ const pl: AccessibilityStrings = {
     "Widok lekcji pozwala zmienić odstępy tekstu, pokazać lekturę we fragmentach, przejść do nawigacji krok po kroku i otworzyć podpowiedzi na początku ćwiczenia.",
     "Animacje zatrzymują się, gdy system prosi o ograniczenie ruchu.",
     "Stan jest zawsze opisany słowami (na przykład „Zaległe o 3 dni”), nigdy samym kolorem.",
-    "Interfejs jest dostępny po angielsku, polsku i chińsku; kurs jest pokazywany w swoim języku.",
+    "Interfejs jest dostępny po angielsku, polsku, chińsku, portugalsku (w odmianie brazylijskiej) i hiszpańsku (w odmianie latynoamerykańskiej); kurs jest pokazywany w swoim języku.",
     "Pomoc wygenerowana przez AI jest oznaczona, wyjaśnia, dlaczego ją widzisz, i podaje źródła.",
   ],
   limitsHeading: "Znane ograniczenia",
@@ -144,7 +144,7 @@ const zh: AccessibilityStrings = {
     "“课程视图”可调整文字间距、分段显示阅读内容、切换为逐步导航，并在练习开始时展开提示。",
     "当系统要求减少动态效果时，动画会停止。",
     "状态始终用文字写明（例如“逾期 3 天”），绝不只靠颜色表示。",
-    "界面提供英语、波兰语和中文；课程以其自身语言显示。",
+    "界面提供英语、波兰语、中文、葡萄牙语（巴西）和西班牙语（拉丁美洲）；课程以其自身语言显示。",
     "AI 生成的帮助有标注，说明你看到它的原因，并注明来源。",
   ],
   limitsHeading: "已知限制",
@@ -165,6 +165,94 @@ const zh: AccessibilityStrings = {
   footerLink: "无障碍",
 };
 
-const BY_LOCALE: Record<AccessibilityLocale, AccessibilityStrings> = { en, pl, zh };
+const pt: AccessibilityStrings = {
+  title: "Declaração de acessibilidade",
+  lead: "{name} quer que todas as pessoas possam aprender aqui, seja pelo teclado, com leitor de tela, no celular ou com a tela ampliada.",
+  operatorHeading: "Quem é responsável",
+  operatorText:
+    "Esta declaração é publicada por {name}, prestador de serviços desta academia nos termos da Lei Europeia de Acessibilidade. A academia funciona com o ulams, o mesmo software para todas as academias; {name} é responsável pelas informações desta página, incluindo os dados de contato e o conteúdo que publica.",
+  targetHeading: "Nosso objetivo",
+  targetText:
+    "As páginas para alunos desta academia são desenvolvidas para atender ao nível AA das WCAG 2.2, que abrange os requisitos de acessibilidade da norma EN 301 549, versão 3.2.1, para conteúdo web (cláusula 9). Essa é a meta dos nossos testes, não uma certificação: o que ainda fica aquém está listado abaixo.",
+  testedHeading: "Como testamos",
+  tested: [
+    "Cada tela para alunos é analisada automaticamente pelo axe-core com base nos níveis A e AA das WCAG 2.2, nos temas claro e escuro, em um computador e em um celular com tela de 360 px de largura.",
+    "Testes de navegação pelo teclado verificam se é possível chegar a cada controle, usá-lo e sair dele, se o foco fica visível e nunca escondido atrás de uma barra fixa, e se as áreas para clicar ou tocar têm pelo menos 24 por 24 pixels.",
+    "As páginas são verificadas com a opção de reduzir movimento ativada nas configurações do sistema: nada fica se movendo sem parar.",
+    "O texto, o espaçamento e a adaptação do conteúdo à tela (refluxo) são verificados com zoom de 200% e com largura de 320 pixels CSS, sem rolagem horizontal.",
+    "A semântica para leitores de tela (rótulos, status descrito em palavras, uma única área de avisos não intrusivos por tela) é coberta por testes; a revisão manual com leitor de tela é feita por pessoas, e os testes não a substituem.",
+  ],
+  featuresHeading: "O que ajuda você",
+  features: [
+    "Em todas as páginas, o primeiro item a receber o foco é o link “Pular para o conteúdo”, e basta o teclado para usar todos os controles.",
+    "Em “Visualização da aula”, você pode mudar o espaçamento do texto, mostrar uma leitura em partes, passar para a navegação passo a passo e exibir dicas já no início de um exercício.",
+    "As animações param quando seu sistema pede para reduzir movimento.",
+    "O status é sempre descrito em palavras (por exemplo, “3 dias de atraso”), nunca indicado apenas pela cor.",
+    "A interface está disponível em inglês, polonês, chinês, português (Brasil) e espanhol (América Latina); cada curso é exibido no idioma em que foi escrito.",
+    "A ajuda gerada por IA é identificada, explica por que você a está vendo e cita as fontes.",
+  ],
+  limitsHeading: "Limitações conhecidas",
+  limits: [
+    "Conteúdos interativos de outros fornecedores (pacotes H5P, SCORM e cmi5, ferramentas LTI, vídeos e documentos incorporados) são exibidos em um quadro e não são controlados pelo software desta academia; sua acessibilidade depende de quem os criou.",
+    "O conteúdo escrito pelo modelo de IA (ajuda extra, respostas do tutor, material de curso gerado) é verificado por validadores e pelo revisor de acessibilidade do criador de cursos, que identificam muitos problemas, mas não garantem o resultado; os autores revisam o que publicam.",
+    "Arquivos enviados pelos autores (PDFs, imagens, vídeos) só são acessíveis se tiverem sido preparados para isso, por exemplo, com texto alternativo e legendas.",
+  ],
+  notesHeading: "Observações da academia",
+  feedbackHeading: "Conte-nos sobre uma barreira",
+  feedbackText: "Se algo aqui for difícil ou impossível de usar, conte para nós em qual página você estava, o que queria fazer e o que impediu você de fazer isso. Diga também como prefere receber a resposta.",
+  feedbackMail: "Escreva para",
+  feedbackNoMail: "A academia ainda não publicou um endereço de contato para questões de acessibilidade. Use o formulário de contato ou o endereço da página inicial e informe que o assunto é acessibilidade.",
+  enforcementHeading: "Se a nossa resposta não for satisfatória",
+  enforcementDefault: "Você pode apresentar uma reclamação ao órgão nacional responsável por fiscalizar o cumprimento das regras de acessibilidade no seu país (na União Europeia, a autoridade de fiscalização do mercado designada nos termos da Lei Europeia de Acessibilidade).",
+  updated: "Última atualização em {date}.",
+  breadcrumbHome: "Início",
+  footerLink: "Acessibilidade",
+};
+
+const es: AccessibilityStrings = {
+  title: "Declaración de accesibilidad",
+  lead: "{name} quiere que todas las personas puedan aprender aquí, ya sea con teclado, con un lector de pantalla, desde el celular o con la pantalla ampliada.",
+  operatorHeading: "Quién es responsable",
+  operatorText:
+    "Esta declaración la publica {name}, prestador de servicios de esta academia conforme a la Ley Europea de Accesibilidad. La academia funciona con ulams, el mismo software para todas las academias; {name} es responsable de la información de esta página, incluidos los datos de contacto y el contenido que publica.",
+  targetHeading: "Nuestro objetivo",
+  targetText:
+    "Las páginas para estudiantes de esta academia están diseñadas para cumplir el nivel AA de las WCAG 2.2, que cubre los requisitos de accesibilidad de la norma EN 301 549, versión 3.2.1, para contenido web (capítulo 9). Es el objetivo de nuestras pruebas, no una certificación: si algo no lo cumple, lo indicamos más abajo.",
+  testedHeading: "Cómo lo probamos",
+  tested: [
+    "Cada pantalla para estudiantes se analiza automáticamente con axe-core según los niveles A y AA de las WCAG 2.2, en modo claro y oscuro, en una computadora y en un celular de 360 px.",
+    "Las pruebas de navegación con teclado comprueban que se pueda llegar a cada control, usarlo y salir de él, que el foco sea visible y nunca quede oculto detrás de una barra fija, y que las áreas para hacer clic o tocar midan al menos 24 por 24 píxeles.",
+    "Las páginas se revisan con la reducción de movimiento activada en la configuración del sistema: nada se mueve sin parar.",
+    "El texto, el espaciado y el reajuste del contenido se comprueban con un zoom del 200 % y con un ancho de 320 píxeles CSS, sin desplazamiento horizontal.",
+    "La semántica para lectores de pantalla (etiquetas, estado expresado en palabras, una única área de avisos no intrusivos por pantalla) está cubierta por pruebas; la revisión manual con un lector de pantalla la hacen personas, y las pruebas no la sustituyen.",
+  ],
+  featuresHeading: "Lo que te ayuda",
+  features: [
+    "En todas las páginas, el primer elemento que recibe el foco es un enlace para saltar al contenido, y basta con el teclado para usar todos los controles.",
+    "En “Vista de la lección” puedes cambiar el espaciado del texto, mostrar una lectura por partes, pasar a la navegación paso a paso y ver las pistas desde el inicio de un ejercicio.",
+    "Las animaciones se detienen cuando tu sistema pide reducir el movimiento.",
+    "El estado siempre se indica con palabras (por ejemplo, “3 días de retraso”), nunca solo con el color.",
+    "La interfaz está disponible en inglés, polaco, chino, portugués (Brasil) y español (América Latina); cada curso se muestra en su propio idioma.",
+    "La ayuda generada por IA está identificada, explica por qué la ves y cita sus fuentes.",
+  ],
+  limitsHeading: "Limitaciones conocidas",
+  limits: [
+    "El contenido interactivo de otros proveedores (paquetes H5P, SCORM y cmi5, herramientas LTI, videos y documentos incrustados) se muestra en un marco y no lo controla el software de esta academia; su accesibilidad depende de quien lo creó.",
+    "El contenido escrito por el modelo (ayuda extra, respuestas del tutor, material de curso generado) lo comprueban validadores y el revisor de accesibilidad del creador de cursos, que detectan muchos problemas, pero no garantizan el resultado; los autores revisan lo que publican.",
+    "Los archivos que suben los autores (PDF, imágenes, videos) solo son accesibles si se prepararon para ello, por ejemplo, con texto alternativo y subtítulos.",
+  ],
+  notesHeading: "Notas de la academia",
+  feedbackHeading: "Cuéntanos sobre una barrera",
+  feedbackText: "Si algo aquí te resulta difícil o imposible de usar, dinos en qué página estabas, qué querías hacer y qué te lo impidió. Indica también cómo prefieres que te respondamos.",
+  feedbackMail: "Escríbenos a",
+  feedbackNoMail: "La academia todavía no ha publicado una dirección de contacto para temas de accesibilidad. Usa el formulario de contacto o la dirección de la página de inicio, y menciona que se trata de accesibilidad.",
+  enforcementHeading: "Si nuestra respuesta no te satisface",
+  enforcementDefault: "Puedes presentar una queja ante el organismo nacional encargado de hacer cumplir las normas de accesibilidad en tu país (en la Unión Europea, la autoridad de vigilancia del mercado designada conforme a la Ley Europea de Accesibilidad).",
+  updated: "Última actualización: {date}.",
+  breadcrumbHome: "Inicio",
+  footerLink: "Accesibilidad",
+};
+
+const BY_LOCALE: Record<AccessibilityLocale, AccessibilityStrings> = { en, pl, zh, pt, es };
 
 export const accessibilityStrings = (lang: string | null | undefined): AccessibilityStrings => BY_LOCALE[trainingLocale(lang)];

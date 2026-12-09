@@ -8,6 +8,7 @@
  */
 import { fill, levelName, variantStrings } from "@ulams/ui/variant-strings";
 import type { UiLocale } from "@ulams/ui/i18n";
+import { langTag } from "@ulams/ui/training-strings";
 import type { PickerView } from "../lib/variants.ts";
 
 interface Props {
@@ -22,7 +23,7 @@ interface Props {
 }
 const { view, courseId, locale, next, flash = null } = Astro.props;
 const t = variantStrings(locale);
-const lang = locale === "en" ? undefined : locale;
+const lang = locale === "en" ? undefined : langTag(locale);
 const action = `/learn/${courseId}/variant`;
 const locked = view.mode === "locked";
 const assigned = view.assignedByOrganisation ? (view.ruleName ? fill(t.assignedByRule, { name: view.ruleName }) : t.assignedByOrg) : null;

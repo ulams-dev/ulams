@@ -1,9 +1,11 @@
 /**
- * Interface strings of the course tutor panel in English, Polish and Simplified Chinese. The
- * elements run in the browser, so the language comes from the element's `lang` attribute or the
- * page's `<html lang>`; without a match, English. Answers, citations and course text come from the
- * API and are never translated here.
+ * Interface strings of the course tutor panel in English, Polish, Simplified Chinese, Brazilian
+ * Portuguese and Latin American Spanish. The elements run in the browser, so the language comes from
+ * the element's `lang` attribute or the page's `<html lang>`; without a match, English. Answers,
+ * citations and course text come from the API and are never translated here.
  */
+import type { TrainingLocale } from "./training-strings.ts";
+
 export interface TutorStrings {
   launcher: string;
   title: string;
@@ -183,7 +185,93 @@ const zh: TutorStrings = {
   opened: "对话已打开。",
 };
 
-const BY_LANGUAGE: Record<string, TutorStrings> = { en, pl, zh };
+const pt: TutorStrings = {
+  launcher: "Perguntar ao tutor do curso",
+  title: "Tutor do curso",
+  close: "Fechar o tutor",
+  aiLabel: "Tutor de IA · responde apenas com base neste curso",
+  log: "Conversa com o tutor do curso",
+  you: "Você perguntou",
+  tutor: "Tutor",
+  sources: "Fontes deste curso",
+  remaining: "{n} de {limit} perguntas restantes hoje",
+  remainingNone: "Você usou todas as perguntas de hoje ({n}). Volte amanhã.",
+  attemptNotice: "Há um questionário em andamento. O tutor explica conceitos das aulas, mas não vai ajudar com as respostas do questionário até você finalizá-lo.",
+  question: "Sua pergunta",
+  hint: "Ctrl+Enter para enviar. O tutor responde apenas com base neste curso.",
+  counter: "{n} de {max} caracteres",
+  ask: "Perguntar",
+  writing: "O tutor está escrevendo…",
+  empty: "Pergunte o que quiser sobre este curso. Cada resposta traz um link para a aula de origem.",
+  refusalOutOfScope: "Isso não faz parte do curso, então o tutor não respondeu.",
+  refusalAttempt: "Há um questionário em andamento, então o tutor não respondeu a esta pergunta.",
+  refusalUnsafe: "O tutor não pôde responder a isso. Tente perguntar de outra forma.",
+  limit: "Você usou todas as perguntas de hoje. Tente novamente amanhã.",
+  backToLesson: "Voltar à aula",
+  disabled: "O tutor não está disponível no momento.",
+  network: "Não foi possível conectar ao tutor. Sua pergunta continua aqui.",
+  failed: "Algo deu errado. Sua pergunta continua aqui.",
+  busy: "O tutor ainda está respondendo à sua pergunta anterior. Aguarde um momento e pergunte de novo.",
+  retry: "Tente novamente",
+  earlier: "Conversas anteriores",
+  conversationOf: "Conversa de {date}",
+  noEarlier: "Nenhuma conversa anterior neste curso.",
+  keptUntil: "Será excluída automaticamente em {date}",
+  open: "Abrir",
+  del: "Excluir",
+  deleteConfirm: "Excluir esta conversa para sempre?",
+  deleteYes: "Sim, excluir",
+  deleteCancel: "Manter",
+  deleted: "Conversa excluída.",
+  newConversation: "Nova conversa",
+  loading: "Carregando…",
+  opened: "Conversa aberta.",
+};
+
+const es: TutorStrings = {
+  launcher: "Preguntar al tutor del curso",
+  title: "Tutor del curso",
+  close: "Cerrar el tutor",
+  aiLabel: "Tutor de IA · responde solo con base en este curso",
+  log: "Conversación con el tutor del curso",
+  you: "Preguntaste",
+  tutor: "Tutor",
+  sources: "Fuentes de este curso",
+  remaining: "{n} de {limit} preguntas restantes hoy",
+  remainingNone: "Ya usaste todas las preguntas de hoy ({n}). Vuelve mañana.",
+  attemptNotice: "Hay un cuestionario en curso. El tutor explica conceptos de las lecciones, pero no te ayudará con las respuestas del cuestionario hasta que lo termines.",
+  question: "Tu pregunta",
+  hint: "Ctrl+Enter para enviar. El tutor responde solo con base en este curso.",
+  counter: "{n} de {max} caracteres",
+  ask: "Preguntar",
+  writing: "El tutor está escribiendo…",
+  empty: "Pregunta lo que quieras sobre este curso. Cada respuesta enlaza a la lección de la que proviene.",
+  refusalOutOfScope: "Esto no forma parte del curso, así que el tutor no respondió.",
+  refusalAttempt: "Hay un cuestionario en curso, así que el tutor no respondió esta pregunta.",
+  refusalUnsafe: "El tutor no pudo responder eso. Intenta preguntarlo de otra manera.",
+  limit: "Ya usaste todas las preguntas de hoy. Inténtalo de nuevo mañana.",
+  backToLesson: "Volver a la lección",
+  disabled: "El tutor no está disponible en este momento.",
+  network: "No se pudo conectar con el tutor. Tu pregunta sigue aquí.",
+  failed: "Algo salió mal. Tu pregunta sigue aquí.",
+  busy: "El tutor todavía está respondiendo tu pregunta anterior. Espera un momento y vuelve a preguntar.",
+  retry: "Inténtalo de nuevo",
+  earlier: "Conversaciones anteriores",
+  conversationOf: "Conversación del {date}",
+  noEarlier: "No hay conversaciones anteriores en este curso.",
+  keptUntil: "Se eliminará automáticamente el {date}",
+  open: "Abrir",
+  del: "Eliminar",
+  deleteConfirm: "¿Eliminar esta conversación para siempre?",
+  deleteYes: "Sí, eliminar",
+  deleteCancel: "Conservar",
+  deleted: "Conversación eliminada.",
+  newConversation: "Nueva conversación",
+  loading: "Cargando…",
+  opened: "Conversación abierta.",
+};
+
+const BY_LANGUAGE: Record<string, TutorStrings> = { en, pl, zh, pt, es } satisfies Record<TrainingLocale, TutorStrings>;
 
 export function tutorStrings(lang: string | null | undefined): TutorStrings {
   const code = (lang ?? "").toLowerCase().split("-")[0] ?? "";

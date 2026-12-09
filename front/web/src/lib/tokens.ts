@@ -161,13 +161,13 @@ export async function revokeToken(tenant: Tenant, token: string, id: string): Pr
   }
 }
 
-const DATE_LOCALE = { en: "en", pl: "pl-PL", zh: "zh-CN" } as const;
+const DATE_LOCALE = { en: "en", pl: "pl-PL", zh: "zh-CN", pt: "pt-BR", es: "es-419" } as const;
 
 export function formatDate(value: string | null | undefined, lang = "en"): string {
   const t = accountStrings(lang);
   if (!value) return t.never;
   const d = new Date(value);
-  const locale = DATE_LOCALE[lang === "pl" || lang === "zh" ? lang : "en"];
+  const locale = DATE_LOCALE[Object.hasOwn(DATE_LOCALE, lang) ? (lang as keyof typeof DATE_LOCALE) : "en"];
   return Number.isNaN(d.getTime()) ? t.unknown : new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric" }).format(d);
 }
 

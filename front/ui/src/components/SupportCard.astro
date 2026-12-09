@@ -2,6 +2,7 @@
 import AiLabel from "./AiLabel.astro";
 import WhyThis from "./WhyThis.astro";
 import { fill, pageLocale, uiStrings } from "../lib/i18n.ts";
+import { langTag } from "../lib/training-strings.ts";
 
 interface Props {
   assignmentId?: string;
@@ -24,7 +25,7 @@ const ready = status === "ready";
 const heading = position && total && total > 1 ? `${t.supportTitle} (${fill(t.supportPosition, { n: position, total })})` : t.supportTitle;
 ---
 
-<section class="u-support" id={id} aria-labelledby={headingId} data-status={status} role="region" lang={locale && locale !== "en" ? locale : undefined}>
+<section class="u-support" id={id} aria-labelledby={headingId} data-status={status} role="region" lang={locale && locale !== "en" ? langTag(locale) : undefined}>
   <header class="u-support__head">
     <h2 class="u-support__title" id={headingId}>{heading}</h2>
     {ready && aiLabel && <AiLabel text={aiLabel} />}

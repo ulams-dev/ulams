@@ -4,18 +4,17 @@
  */
 
 import { fill, playerLocale, playerStrings } from "./player-strings.ts";
-
-const DATE_LOCALE = { en: "en-GB", pl: "pl-PL", zh: "zh-CN" } as const;
+import { INTL_LOCALE } from "./training-strings.ts";
 
 /**
  * "9 October 2026" in UTC (the API sends ISO 8601), or null when the date is missing or invalid. `lang` is the
- * interface language (`en`, `pl`, `zh`, or a tag starting with one of them).
+ * interface language (one of `LEARNER_LOCALES`, or a tag starting with one of them).
  */
 export function formatNoticeDate(iso: string | null | undefined, lang = "en"): string | null {
   if (!iso) return null;
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return null;
-  const locale = lang.includes("-") && !/^(en|pl|zh)(-|$)/i.test(lang) ? lang : DATE_LOCALE[playerLocale(lang)];
+  const locale = lang.includes("-") && !/^(en|pl|zh)(-|$)/i.test(lang) ? lang : INTL_LOCALE[playerLocale(lang)];
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
 }
 

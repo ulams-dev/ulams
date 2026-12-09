@@ -54,6 +54,14 @@ describe("supportDocs", () => {
     expect(validateDocument(card!)).toEqual([]);
   });
 
+  it("is a valid document in every interface language, so no card falls back to text", () => {
+    for (const locale of ["pt", "es"] as const) {
+      const [card] = supportDocs([item()], locale);
+      expect(card!.props).toHaveProperty("locale", locale);
+      expect(validateDocument(card!), locale).toEqual([]);
+    }
+  });
+
   it("gives every node a unique id, so two cards and their blocks never clash", () => {
     const docs = supportDocs([item(), item({ assignmentId: ID2 })], "en");
     const ids: string[] = [];
@@ -179,6 +187,11 @@ describe("learnerLocale", () => {
     expect(learnerLocale("PL")).toBe("pl");
     expect(learnerLocale("zh-Hans")).toBe("zh");
     expect(learnerLocale("Polish")).toBe("pl");
+    expect(learnerLocale("pt-BR")).toBe("pt");
+    expect(learnerLocale("es_MX")).toBe("es");
+    expect(learnerLocale("Spanish")).toBe("es");
+    expect(learnerLocale("espresso")).toBe("en");
+    expect(learnerLocale("ptx")).toBe("en");
     expect(learnerLocale("en")).toBe("en");
     expect(learnerLocale("de")).toBe("en");
     expect(learnerLocale("plain")).toBe("en");

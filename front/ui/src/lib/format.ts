@@ -15,7 +15,7 @@ export const FORMAT_LABELS: Record<string, string> = {
   project: "Project",
 };
 
-/** The label of a topic format, in the language when it has one (`pl`, `zh`); English otherwise. */
+/** The label of a topic format, in the language when it has one (`pl`, `zh`, `pt`, `es`); English otherwise. */
 export const formatLabel = (format: string, locale?: string | null): string =>
   (playerStrings(locale).formats as Record<string, string>)[format] ?? FORMAT_LABELS[format] ?? format;
 

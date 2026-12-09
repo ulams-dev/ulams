@@ -2,6 +2,7 @@
 import { renderMarkdown } from "../lib/markdown.ts";
 import { uiStrings } from "../lib/i18n.ts";
 import type { UiLocale } from "../lib/i18n.ts";
+import { langTag } from "../lib/training-strings.ts";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -18,7 +19,7 @@ const total = sections.length;
 const status = (n: number) => t.partsStatus.replace("{n}", String(n)).replace("{total}", String(total));
 ---
 
-<section class="u-parts" id={id} aria-label={t.partsGroup} lang={locale === "en" ? undefined : locale}>
+<section class="u-parts" id={id} aria-label={t.partsGroup} lang={locale === "en" ? undefined : langTag(locale)}>
   {intro && <div class:list={["u-prose", `u-prose--${size}`]} set:html={renderMarkdown(intro)} />}
   <ulams-parts data-total={total} data-status-text={t.partsStatus}>
     <nav class="u-parts__nav" aria-label={t.partsGroup} data-nav hidden>

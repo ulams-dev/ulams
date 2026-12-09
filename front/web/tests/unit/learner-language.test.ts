@@ -23,6 +23,15 @@ describe("the language of a learner page (ADR 0106, tenant default)", () => {
     expect(learnerPageLocale("de", settings("pl"))).toBe("en");
   });
 
+  it("reads Brazilian Portuguese and Latin American Spanish from a code, a regional tag or a name", () => {
+    for (const language of ["pt", "pt-BR", "pt_BR", "PT-br", "Portuguese", "português", "pt-PT"]) expect(learnerPageLocale(language, settings("en")), language).toBe("pt");
+    for (const language of ["es", "es-419", "es-MX", "es_ES", "Spanish", "Español", "espanol", "castellano"]) expect(learnerPageLocale(language, settings("en")), language).toBe("es");
+    expect(learnerPageLocale(null, settings("pt"))).toBe("pt");
+    expect(learnerPageLocale(undefined, settings("es"))).toBe("es");
+    // a word that only starts like a code is not that language
+    for (const language of ["espresso", "ptx", "pts", "esperanto"]) expect(learnerPageLocale(language, settings("pl")), language).toBe("en");
+  });
+
   it("reads the tenant default from the public settings", () => {
     expect(tenantLanguage(settings("pl"))).toBe("pl");
     expect(tenantLanguage(settings(undefined))).toBeNull();
@@ -37,6 +46,11 @@ describe("the language of a learner page (ADR 0106, tenant default)", () => {
     expect(contentLang("pl", "pl")).toBeUndefined();
     expect(contentLang("English", "en")).toBeUndefined();
     expect(contentLang("zh-Hans", "zh")).toBeUndefined();
+    expect(contentLang("Portuguese", "en")).toBe("pt");
+    expect(contentLang("es-419", "en")).toBe("es-419");
+    // a European Portuguese or Spanish course reads the Brazilian or Latin American interface, not another language
+    expect(contentLang("pt-PT", "pt")).toBeUndefined();
+    expect(contentLang("es-ES", "es")).toBeUndefined();
     expect(contentLang("Klingon speakers", "en")).toBeUndefined();
     expect(contentLang(null, "pl")).toBeUndefined();
     expect(contentLang("", "pl")).toBeUndefined();
@@ -138,6 +152,9 @@ describe("the account page text in the language", () => {
     expect(formatDate("nope", "zh")).toBe("未知");
     expect(formatDate("2026-10-01T10:00:00+00:00", "pl")).toContain("paź");
     expect(formatDate("2026-10-01T10:00:00+00:00")).toBe("Oct 1, 2026");
+    expect(formatDate("2026-10-01T10:00:00+00:00", "pt")).toBe("1 de out. de 2026");
+    expect(formatDate("2026-10-01T10:00:00+00:00", "es")).toBe("1 oct 2026");
+    expect(formatDate("2026-10-01T10:00:00+00:00", "constructor")).toBe("Oct 1, 2026");
     expect(failureText("throttled", "pl")).toBe("Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.");
   });
 

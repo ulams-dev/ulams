@@ -15,7 +15,9 @@ interface Props {
   courseId?: number;
 }
 const { contentId, title, topicId } = Astro.props;
-const language = playerLocale(pageLocale(Astro));
+const locale = playerLocale(pageLocale(Astro));
+// the H5P service falls back from `pt-br` to a library's `pt`; it never does from a region of digits (`es-419`), so Spanish is `es`
+const language = locale === "pt" ? "pt-br" : locale;
 const src = `/h5p/embed/play/${encodeURIComponent(String(contentId))}?language=${language}&hideActions=1`;
 ---
 

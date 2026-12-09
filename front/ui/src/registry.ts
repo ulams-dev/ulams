@@ -29,6 +29,7 @@ import {
   RETIRED_TEXT,
   updateNoticeText,
 } from "./lib/notices.ts";
+import { LEARNER_LOCALES } from "./lib/training-strings.ts";
 
 export const FORMATS = [
   "video",
@@ -236,7 +237,7 @@ const PENDING_ROW: JsonSchema = obj({ title: LESSON_TITLE, href: href("Lesson li
 const titles = (items: unknown, key = "title"): string[] =>
   Array.isArray(items) ? items.map((i) => (i && typeof i === "object" ? String((i as Record<string, unknown>)[key] ?? "") : "")) : [];
 
-const LOCALE = oneOf(["en", "pl", "zh"], "Interface language of the fixed strings; filled by the app, authors and models leave it out");
+const LOCALE = oneOf([...LEARNER_LOCALES], "Interface language of the fixed strings; filled by the app, authors and models leave it out");
 const REMEDIATION_TITLE = text("Heading of the block", { maxLength: 120 });
 const REMEDIATION_MARKDOWN = text("Markdown, at most 1 800 characters; raw HTML is escaped", { maxLength: 1800 });
 const CITATION = obj({ label: text("Name of the cited source section", { maxLength: 200 }), href: href("Lesson the source belongs to; leave out when there is none") }, ["label"]);

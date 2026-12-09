@@ -9,6 +9,7 @@
 import { SANDBOX_CODE } from "@ulams/sdk/frames";
 import { renderMarkdown } from "../lib/markdown.ts";
 import { codeStrings, fill } from "../lib/code-exercise-strings.ts";
+import { langTag } from "../lib/training-strings.ts";
 
 interface ExerciseFile {
   path: string;
@@ -39,7 +40,7 @@ const exact = (content: string) => `\n${content}`;
 
 <ulams-code-exercise
   class="u-ce"
-  lang={locale}
+  lang={langTag(locale)}
   topic-id={topicId}
   language={language}
   timeout-ms={timeoutMs}

@@ -6,6 +6,7 @@ import { REMEDIATION_COMPONENTS, registry, remediationManifest } from "../src/re
 import { fallbackText, prepare, validateDocument, type UiNode } from "../src/render-core.ts";
 import { validate } from "../src/schema.ts";
 import { uiStrings, type UiStrings } from "../src/lib/i18n.ts";
+import { LEARNER_LOCALES } from "../src/lib/training-strings.ts";
 
 const ID = "01JBCDEFGHJKMNPQRSTVWXYZ01";
 const PRACTICE = {
@@ -183,6 +184,14 @@ describe("the Extra help card renders accessibly", () => {
     expect(zh.textContent).toContain(uiStrings("zh").supportTitle);
   });
 
+  it("marks a Portuguese or Spanish card with the regional tag of the language", async () => {
+    const pt = await mountDoc(card({ locale: "pt" }, []));
+    expect(pt.querySelector("section[role=region]")?.getAttribute("lang")).toBe("pt-BR");
+    expect(await violations(pt)).toEqual([]);
+    const es = await mountDoc(card({ locale: "es" }, []));
+    expect(es.querySelector("section[role=region]")?.getAttribute("lang")).toBe("es-419");
+  });
+
   it("names each card of a lesson with its place, and a lone card without one", async () => {
     const two = await mountDoc(card({ position: 2, total: 2 }, BLOCKS.slice(0, 1)));
     expect(two.querySelector("h2")?.textContent).toBe("Extra help for you (2 of 2)");
@@ -355,11 +364,12 @@ describe("<ulams-support>", () => {
   });
 });
 
-describe("interface strings: English, Polish and Chinese stay in step", () => {
+describe("interface strings: every learner language stays in step with English", () => {
   const keys = (strings: UiStrings) => Object.keys(strings).sort();
-  it("every key exists and is filled in all three languages", () => {
+  const others = LEARNER_LOCALES.filter((l) => l !== "en");
+  it("every key exists and is filled in every language", () => {
     const en = uiStrings("en");
-    for (const locale of ["pl", "zh"]) {
+    for (const locale of others) {
       const other = uiStrings(locale);
       expect(keys(other), locale).toEqual(keys(en));
       for (const key of Object.keys(en) as Array<keyof UiStrings>) {
@@ -371,7 +381,7 @@ describe("interface strings: English, Polish and Chinese stay in step", () => {
 
   it("the support strings are translated, not copied", () => {
     const en = uiStrings("en") as unknown as Record<string, string>;
-    for (const locale of ["pl", "zh"]) {
+    for (const locale of others) {
       const other = uiStrings(locale) as unknown as Record<string, string>;
       for (const key of Object.keys(en).filter((k) => k.startsWith("support"))) {
         if (key === "supportCheck" && locale === "pl") continue;
