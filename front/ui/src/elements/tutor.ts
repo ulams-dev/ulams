@@ -14,7 +14,7 @@ import { tutorStrings } from "../lib/tutor-strings.ts";
  *   api-url       tenant API origin, for example https://acme.ulams.app
  *   token         learner token; never put an admin token on a public page
  *   learn-href    lesson template for the citations, default `/learn/{course}/{topic}`
- *   lang          interface language (en, pl, zh); default the page language
+ *   lang          interface language (en, pl, zh, pt, es); default the page language
  *
  * The launcher is small and always in the same place on every lesson. It shows only when the tutor
  * is on for the tenant and the learner may attend the course. The panel script (markdown renderer,

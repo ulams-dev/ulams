@@ -2,7 +2,7 @@
 /** Course finish: completion, the issued certificate (a labelled preview only while unfinished) and what next. */
 import Icon from "@ulams/ui/components/Icon.astro";
 import { completionPercent, flattenTopics } from "@ulams/sdk";
-import { formatDate, trainingStrings } from "@ulams/ui/training-strings";
+import { formatDate, langTag, trainingStrings } from "@ulams/ui/training-strings";
 import { learnerPageLocale } from "../../../lib/locale.ts";
 import { fill, playerStrings, themeKey } from "@ulams/ui/player-strings";
 import { certificateRow, loadCourseCertificate, siteOrigin } from "../../../lib/training.ts";
@@ -75,7 +75,7 @@ const headline = (finished ? p.finishDone : p.finishAlmost)[themeKey(theme)];
           </p>
           {
             issued.certificate_id && (
-              <ulams-certificate-badge certificate-id={issued.certificate_id} api-url={tenant.apiUrl} verify-href={`${origin}/certificates/verify/{id}`} lang={locale} />
+              <ulams-certificate-badge certificate-id={issued.certificate_id} api-url={tenant.apiUrl} verify-href={`${origin}/certificates/verify/{id}`} lang={langTag(locale)} />
             )
           }
         </section>

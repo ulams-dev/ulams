@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { LEARNER_LOCALES } from "../src/lib/training-strings.ts";
 import { fill, hintReasonText, levelInSentence, levelName, plural, variantStrings } from "../src/lib/variant-strings.ts";
 
 type Table = Record<string, unknown>;
+
+const OTHERS = LEARNER_LOCALES.filter((l) => l !== "en");
 
 /** Every leaf string of a table with its path, so nested records and plural forms are compared too. */
 const leaves = (value: unknown, path = ""): Array<[string, string]> =>
@@ -12,9 +15,9 @@ const holders = (text: string) => [...new Set(text.match(/\{\w+\}/g) ?? [])].sor
 describe("variant strings", () => {
   const en = leaves(variantStrings("en"));
 
-  it("has every English key in PL and ZH, none of them empty", () => {
+  it("has every English key in every other language, none of them empty", () => {
     const isPlural = (path: string) => /(statusCarried|hintTooHard|hintTooEasy)\./.test(path);
-    for (const locale of ["pl", "zh"] as const) {
+    for (const locale of OTHERS) {
       const table = leaves(variantStrings(locale));
       const keys = (rows: Array<[string, string]>) => rows.filter(([p]) => !isPlural(p)).map(([p]) => p).sort();
       expect(keys(table), locale).toEqual(keys(en));
@@ -23,7 +26,7 @@ describe("variant strings", () => {
   });
 
   it("keeps the placeholders of the English text in every language", () => {
-    for (const locale of ["pl", "zh"] as const) {
+    for (const locale of OTHERS) {
       const table = new Map(leaves(variantStrings(locale)));
       // a singular form may leave the number out ("the first module"), so plurals are compared on their `other` form
       for (const [path, text] of en.filter(([p]) => !/\.(one|few|many)$/.test(p))) {
@@ -31,6 +34,25 @@ describe("variant strings", () => {
         expect(holders(table.get(path)!), `${locale}.${path}`).toEqual(holders(text));
       }
     }
+  });
+
+  it("has the plural forms the language needs", () => {
+    for (const locale of OTHERS) {
+      const needed = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
+      const table = variantStrings(locale);
+      for (const key of ["statusCarried", "hintTooHard", "hintTooEasy"] as const) {
+        for (const form of needed) expect(Object.keys(table[key]), `${locale}.${key} needs "${form}"`).toContain(form);
+      }
+    }
+  });
+
+  it("puts 0 under the singular in Portuguese and under the plural in Spanish", () => {
+    const pt = variantStrings("pt").statusCarried;
+    expect(plural("pt", pt, 0)).toBe("0 aula concluída foi transferida da sua versão anterior.");
+    expect(plural("pt", pt, 3)).toBe("3 aulas concluídas foram transferidas da sua versão anterior.");
+    const es = variantStrings("es").statusCarried;
+    expect(plural("es", es, 0)).toBe("Se transfirieron 0 lecciones completadas de tu versión anterior.");
+    expect(plural("es", es, 1)).toBe("Se transfirió 1 lección completada de tu versión anterior.");
   });
 
   it("gives Polish its three plural forms and Chinese the single one", () => {

@@ -4,6 +4,7 @@ import { registry } from "../src/registry.ts";
 import { fallbackText, validateDocument, type UiNode } from "../src/render-core.ts";
 import { validate } from "../src/schema.ts";
 import { codeStrings } from "../src/lib/code-exercise-strings.ts";
+import { LEARNER_LOCALES } from "../src/lib/training-strings.ts";
 
 import type { RunOutcome, RunnerState } from "../src/lib/code-exercise.ts";
 
@@ -129,8 +130,7 @@ describe("CodeExerciseLesson renders accessibly", () => {
 
   it("has the same keys in every language", () => {
     const en = Object.keys(codeStrings("en")).sort();
-    expect(Object.keys(codeStrings("pl")).sort()).toEqual(en);
-    expect(Object.keys(codeStrings("zh")).sort()).toEqual(en);
+    for (const lang of [...LEARNER_LOCALES, "pt-BR", "es-419"]) expect(Object.keys(codeStrings(lang)).sort(), lang).toEqual(en);
     expect(codeStrings("de")).toBe(codeStrings("en"));
   });
 });

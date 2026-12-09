@@ -1,14 +1,17 @@
 /**
  * The language of the learner's interface strings (ADR 0106). A lesson is read in the language of its course,
  * so the strings around the course content (the "Extra help for you" card, later the tutor and the lesson
- * view) follow the course language: `pl` or `zh` when the course language starts with that code, else `en`.
+ * view) follow the course language: `pl`, `zh`, `pt` or `es` (`LEARNER_LOCALES`) when the course language starts
+ * with that code, else `en`. `pt` is Brazilian Portuguese and `es` is Latin American Spanish, so a course in
+ * `pt-PT` or `es-ES` reads that interface too, and its content is not marked as another language.
  * A course without a language falls back to the tenant default; account pages use the tenant default.
  */
 import type { UiLocale } from "@ulams/ui/i18n";
+import { LEARNER_LOCALES } from "@ulams/ui/training-strings";
 
-const SUPPORTED: UiLocale[] = ["pl", "zh"];
+const SUPPORTED: UiLocale[] = LEARNER_LOCALES.filter((l) => l !== "en");
 /** Courses may name the language instead of giving its code. */
-const NAMES: Record<string, UiLocale> = { polish: "pl", polski: "pl", chinese: "zh", english: "en" };
+const NAMES: Record<string, UiLocale> = { polish: "pl", polski: "pl", chinese: "zh", portuguese: "pt", português: "pt", portugues: "pt", spanish: "es", español: "es", espanol: "es", castellano: "es", english: "en" };
 
 const normalise = (language: string | null | undefined): UiLocale | null => {
   const code = (language ?? "").trim().toLowerCase();

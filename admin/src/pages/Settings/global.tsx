@@ -364,7 +364,7 @@ const preInitialData: InitialDataRecords = {
     type: 'boolean',
     data: 'Ulams',
   },
-  // the learner app understands these codes only (en, pl, zh); the API refuses any other
+  // the learner app understands these codes only (en, pl, zh, pt, es); the API refuses any other
   language: {
     id: -18,
     key: 'language',

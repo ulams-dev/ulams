@@ -11,7 +11,7 @@ import { fill, formatDate, trainingLocale, trainingStrings, type TrainingLocale 
  *   certificate-id  the public certificate id (required)
  *   api-url         tenant API origin (required outside the API's own origin)
  *   verify-href     link template, `{id}` is replaced; default `/certificates/verify/{id}`
- *   lang            `en`, `pl` or `zh`; default the page language
+ *   lang            `en`, `pl`, `zh`, `pt` or `es`; default the page language
  */
 export interface BadgeRecord {
   certificate_id?: string;

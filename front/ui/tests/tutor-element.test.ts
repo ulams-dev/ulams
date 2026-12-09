@@ -2,6 +2,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { setupDom } from "./astro-render.ts";
 import { renderBasicMarkdown } from "../src/lib/markdown-basic.ts";
 import { citationHref, visibleDraft } from "../src/elements/tutor-panel.ts";
+import { LEARNER_LOCALES } from "../src/lib/training-strings.ts";
 
 const status = { enabled: true, aiEnabled: true, remaining: 29, dailyLimit: 30, attemptActive: false };
 const answer = {
@@ -338,10 +339,10 @@ describe("renderBasicMarkdown and citationHref", () => {
 });
 
 describe("tutor strings", () => {
-  it("has every string in English, Polish and Chinese and falls back to English", async () => {
+  it("has every string in every interface language and falls back to English", async () => {
     const { tutorStrings } = await import("../src/lib/tutor-strings.ts");
     const en = tutorStrings("en");
-    for (const lang of ["pl", "zh", "pl-PL", "zh-Hans"]) {
+    for (const lang of [...LEARNER_LOCALES.filter((l) => l !== "en"), "pl-PL", "zh-Hans", "pt-BR", "es-419"]) {
       const other = tutorStrings(lang);
       expect(other).not.toBe(en);
       expect(Object.keys(other).sort()).toEqual(Object.keys(en).sort());

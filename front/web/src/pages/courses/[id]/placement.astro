@@ -12,6 +12,7 @@ import { chromeFor, withSessionLink } from "../../../lib/docs.ts";
 import { themeFor } from "../../../lib/theme.ts";
 import { learnerPageLocale } from "../../../lib/locale.ts";
 import { accountStrings } from "@ulams/ui/account-strings";
+import { langTag } from "@ulams/ui/training-strings";
 import { fill, levelInSentence, levelName, variantStrings } from "@ulams/ui/variant-strings";
 import { getPlacementQuestions, getVariantState, isMultiple, orderedScores, placementResult } from "../../../lib/variants.ts";
 
@@ -27,7 +28,7 @@ const chrome = chromeFor(theme);
 const locale = learnerPageLocale(course.language, settings);
 Astro.locals.uiLocale = locale;
 const t = variantStrings(locale);
-const lang = locale === "en" ? undefined : locale;
+const lang = locale === "en" ? undefined : langTag(locale);
 const token = Astro.locals.token;
 const back = `/courses/${id}`;
 

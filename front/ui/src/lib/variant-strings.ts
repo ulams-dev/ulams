@@ -1,12 +1,13 @@
 /**
  * Interface strings of the course variant picker, the hint to switch and the placement check (CV-5) in
- * English, Polish and Simplified Chinese. Course titles, variant labels, levels typed by authors, roles,
- * rule names and every other API text are never translated here. The hint reasons arrive from the API as
- * message keys with parameters and are rendered from this table, so they follow the learner's language
- * whatever language the API answered in. Plural forms go through `Intl.PluralRules` (Polish has `one`,
- * `few`, `many`).
+ * English, Polish, Simplified Chinese, Brazilian Portuguese and Latin American Spanish. Course titles, variant
+ * labels, levels typed by authors, roles, rule names and every other API text are never translated here. The
+ * hint reasons arrive from the API as message keys with parameters and are rendered from this table, so they
+ * follow the learner's language whatever language the API answered in. Plural forms go through
+ * `Intl.PluralRules` (Polish has `one`, `few`, `many`; Portuguese and Spanish have `one`, `many`, `other`).
  *
- * Native review of the Polish and Chinese text is an owner action (docs/translators.md in the docs site).
+ * Native review of the Polish, Chinese, Portuguese and Spanish text is an owner action
+ * (front/docs-site/src/content/docs/contributing/translating.mdx).
  */
 import { fill, plural, trainingLocale, type Plural, type TrainingLocale } from "./training-strings.ts";
 
@@ -318,7 +319,161 @@ const zh: VariantStrings = {
   retake: "重新测试",
 };
 
-const BY_LOCALE: Record<VariantLocale, VariantStrings> = { en, pl, zh };
+const pt: VariantStrings = {
+  pickerHeading: "Escolha sua versão",
+  pickerLead: "Este curso tem mais de uma versão. Cada uma é um curso completo para um nível ou uma função diferente.",
+  legend: "Versões deste curso",
+  levels: { beginner: "Iniciante", intermediate: "Intermediário", expert: "Avançado" },
+  levelBadge: "Nível: {level}",
+  roleBadge: "Função: {role}",
+  durationBadge: "Duração: {duration}",
+  defaultBadge: "Versão padrão",
+  currentBadge: "Sua versão atual",
+  visitorNote: "Você pode escolher sua versão depois de se matricular.",
+  switchCta: "Mudar para esta versão",
+  keepsProgress: "Seu progresso fica salvo. As aulas concluídas que forem iguais na nova versão serão transferidas, e você precisará refazer os questionários.",
+  lockedNote: "Sua organização escolheu esta versão para você, então não é possível alterá-la aqui.",
+  assignedByOrg: "Atribuída pela sua organização",
+  assignedByRule: "Atribuída pela sua organização (regra: {name})",
+  reasonSelf: "Você escolheu esta versão.",
+  reasonPlacement: "Você escolheu esta versão depois do teste de nivelamento.",
+  reasonHintEasier: "Você escolheu esta versão depois de receber a sugestão de que uma versão mais fácil poderia ser mais adequada para você.",
+  reasonHintHarder: "Você escolheu esta versão depois de receber a sugestão de que uma versão mais avançada poderia ser mais adequada para você.",
+  placementLink: "Na dúvida? Faça o teste de nivelamento",
+  statusSwitched: "Sua versão agora é “{title}”.",
+  statusCarried: {
+    one: "{n} aula concluída foi transferida da sua versão anterior.",
+    many: "{n} aulas concluídas foram transferidas da sua versão anterior.",
+    other: "{n} aulas concluídas foram transferidas da sua versão anterior.",
+  },
+  statusCarriedNone: "Nenhuma aula concluída precisou ser transferida. Seu progresso anterior continua salvo.",
+  statusUnchanged: "Você já está usando esta versão. Nada foi alterado.",
+  statusFailed: "Não foi possível mudar sua versão. Nada foi alterado. Tente novamente.",
+  statusLocked: "Sua organização bloqueou esta versão, por isso a mudança não foi feita.",
+  statusNoAccess: "É preciso se matricular no curso para escolher uma versão.",
+  statusDismissed: "As sugestões estão desativadas para este curso.",
+  hintHeading: "Uma sugestão para você",
+  hintTitleEasier: "Uma versão mais fácil pode ser mais adequada para você",
+  hintTitleHarder: "Uma versão mais avançada pode ser mais adequada para você",
+  hintLead: "Esta é apenas uma sugestão. Sua versão continua a mesma, a menos que você decida mudar.",
+  hintSwitch: "Mudar para {label}",
+  hintDismiss: "Dispensar",
+  hintDismissNote: "Se você escolher “Dispensar”, deixaremos de fazer sugestões para este curso.",
+  hintWhy: "Por que sugerimos isso",
+  hintTooHard: {
+    one: "Você está achando o primeiro módulo difícil; uma versão mais fácil deste curso pode ser mais adequada para você.",
+    many: "Você está achando os {n} primeiros módulos difíceis; uma versão mais fácil deste curso pode ser mais adequada para você.",
+    other: "Você está achando os {n} primeiros módulos difíceis; uma versão mais fácil deste curso pode ser mais adequada para você.",
+  },
+  hintTooEasy: {
+    one: "Você passa em todos os questionários do primeiro módulo já na primeira tentativa e leva cerca de {percent}% do tempo habitual; uma versão mais avançada pode ser mais adequada para você.",
+    many: "Você passa em todos os questionários dos {n} primeiros módulos já na primeira tentativa e leva cerca de {percent}% do tempo habitual; uma versão mais avançada pode ser mais adequada para você.",
+    other: "Você passa em todos os questionários dos {n} primeiros módulos já na primeira tentativa e leva cerca de {percent}% do tempo habitual; uma versão mais avançada pode ser mais adequada para você.",
+  },
+  placementTitle: "Teste de nivelamento",
+  placementLead: "Responda a algumas perguntas deste curso e sugeriremos a versão mais adequada para você.",
+  placementAdvisory: "Este teste serve apenas como orientação. Ele só sugere uma versão: nada decide seu nível por você, e é você quem escolhe qual versão usar.",
+  placementNoTimer: "Não há limite de tempo. Suas respostas não são salvas, apenas sua pontuação em cada nível.",
+  questionOf: "Questão {n} de {total}",
+  chooseOne: "Escolha uma resposta.",
+  chooseMany: "Marque todas as respostas que se aplicam.",
+  placementSubmit: "Ver sugestão",
+  placementResultTitle: "Seu resultado",
+  placementSuggest: "Sugerimos {label}",
+  placementReason: "Você acertou {correct} de {total} perguntas de nível {level}, por isso sugerimos {label}.",
+  placementNoSuggestion: "Não foi possível sugerir uma versão com base nas suas respostas. Você pode escolher uma por conta própria.",
+  levelsInSentence: { beginner: "iniciante", intermediate: "intermediário", expert: "avançado" },
+  scoresHeading: "Sua pontuação em cada nível",
+  scoreLine: "{level}: {correct} de {total} respostas corretas",
+  usePlacement: "Usar esta versão",
+  chooseAnother: "Escolher outra versão",
+  placementAlreadyUsing: "Você já está usando esta versão.",
+  placementUnavailable: "Este curso não tem teste de nivelamento.",
+  placementNeedsEnrol: "O teste de nivelamento fica disponível depois que você se matricular no curso.",
+  placementSignIn: "Entre na sua conta para fazer o teste de nivelamento.",
+  placementFailed: "Não foi possível corrigir suas respostas. Tente novamente.",
+  backToCourse: "Voltar ao curso",
+  retake: "Refazer o teste",
+};
+
+const es: VariantStrings = {
+  pickerHeading: "Elige tu versión",
+  pickerLead: "Este curso tiene más de una versión. Cada una es un curso completo para un nivel o un rol diferente.",
+  legend: "Versiones de este curso",
+  levels: { beginner: "Principiante", intermediate: "Intermedio", expert: "Avanzado" },
+  levelBadge: "Nivel: {level}",
+  roleBadge: "Rol: {role}",
+  durationBadge: "Duración: {duration}",
+  defaultBadge: "Versión estándar",
+  currentBadge: "Tu versión actual",
+  visitorNote: "Puedes elegir tu versión después de inscribirte.",
+  switchCta: "Cambiar a esta versión",
+  keepsProgress: "Tu progreso se conserva. Las lecciones completadas que sean iguales en la nueva versión se transfieren, y tendrás que volver a hacer los cuestionarios.",
+  lockedNote: "Tu organización eligió esta versión para ti, así que no puedes cambiarla aquí.",
+  assignedByOrg: "Asignada por tu organización",
+  assignedByRule: "Asignada por tu organización (regla: {name})",
+  reasonSelf: "Elegiste esta versión.",
+  reasonPlacement: "Elegiste esta versión después de la prueba de nivel.",
+  reasonHintEasier: "Elegiste esta versión después de recibir la sugerencia de que una versión más fácil podría adaptarse mejor a ti.",
+  reasonHintHarder: "Elegiste esta versión después de recibir la sugerencia de que una versión más avanzada podría adaptarse mejor a ti.",
+  placementLink: "¿Tienes dudas? Haz la prueba de nivel",
+  statusSwitched: "Tu versión ahora es “{title}”.",
+  statusCarried: {
+    one: "Se transfirió {n} lección completada de tu versión anterior.",
+    many: "Se transfirieron {n} lecciones completadas de tu versión anterior.",
+    other: "Se transfirieron {n} lecciones completadas de tu versión anterior.",
+  },
+  statusCarriedNone: "No fue necesario transferir ninguna lección completada. Tu progreso anterior sigue guardado.",
+  statusUnchanged: "Ya estás usando esta versión. No se cambió nada.",
+  statusFailed: "No pudimos cambiar tu versión. Todo quedó como estaba. Inténtalo de nuevo.",
+  statusLocked: "Tu organización bloqueó esta versión, así que no se pudo cambiar.",
+  statusNoAccess: "Necesitas inscribirte en el curso para elegir una versión.",
+  statusDismissed: "Las sugerencias están desactivadas para este curso.",
+  hintHeading: "Una sugerencia para ti",
+  hintTitleEasier: "Una versión más fácil podría adaptarse mejor a ti",
+  hintTitleHarder: "Una versión más avanzada podría adaptarse mejor a ti",
+  hintLead: "Esto es solo una sugerencia. Tu versión nunca cambia a menos que tú decidas cambiarla.",
+  hintSwitch: "Cambiar a {label}",
+  hintDismiss: "No, gracias",
+  hintDismissNote: "Si eliges “No, gracias”, dejaremos de hacerte sugerencias para este curso.",
+  hintWhy: "Por qué te sugerimos esto",
+  hintTooHard: {
+    one: "Te está costando el primer módulo; una versión más fácil de este curso podría adaptarse mejor a ti.",
+    many: "Te están costando los primeros {n} módulos; una versión más fácil de este curso podría adaptarse mejor a ti.",
+    other: "Te están costando los primeros {n} módulos; una versión más fácil de este curso podría adaptarse mejor a ti.",
+  },
+  hintTooEasy: {
+    one: "Apruebas todos los cuestionarios del primer módulo en el primer intento y necesitas alrededor del {percent}% del tiempo habitual; una versión más avanzada podría adaptarse mejor a ti.",
+    many: "Apruebas todos los cuestionarios de los primeros {n} módulos en el primer intento y necesitas alrededor del {percent}% del tiempo habitual; una versión más avanzada podría adaptarse mejor a ti.",
+    other: "Apruebas todos los cuestionarios de los primeros {n} módulos en el primer intento y necesitas alrededor del {percent}% del tiempo habitual; una versión más avanzada podría adaptarse mejor a ti.",
+  },
+  placementTitle: "Prueba de nivel",
+  placementLead: "Responde algunas preguntas de este curso y te sugeriremos la versión que mejor se adapte a ti.",
+  placementAdvisory: "Esta prueba es solo una referencia. Te sugiere una versión, pero nada decide por ti cuál es tu nivel: tú eliges qué versión usar.",
+  placementNoTimer: "No hay límite de tiempo. Tus respuestas no se guardan, solo tu puntuación en cada nivel.",
+  questionOf: "Pregunta {n} de {total}",
+  chooseOne: "Elige una respuesta.",
+  chooseMany: "Marca todas las respuestas que correspondan.",
+  placementSubmit: "Ver la sugerencia",
+  placementResultTitle: "Tu resultado",
+  placementSuggest: "Te sugerimos {label}",
+  placementReason: "Respondiste correctamente {correct} de {total} preguntas de nivel {level}, así que te sugerimos {label}.",
+  placementNoSuggestion: "No pudimos sugerirte una versión a partir de tus respuestas. Puedes elegir una por tu cuenta.",
+  levelsInSentence: { beginner: "principiante", intermediate: "intermedio", expert: "avanzado" },
+  scoresHeading: "Tu puntuación en cada nivel",
+  scoreLine: "{level}: {correct} de {total} respuestas correctas",
+  usePlacement: "Usar esta versión",
+  chooseAnother: "Elegir otra versión",
+  placementAlreadyUsing: "Ya estás usando esta versión.",
+  placementUnavailable: "Este curso no tiene prueba de nivel.",
+  placementNeedsEnrol: "La prueba de nivel estará disponible cuando te inscribas en el curso.",
+  placementSignIn: "Inicia sesión para hacer la prueba de nivel.",
+  placementFailed: "No pudimos calificar tus respuestas. Inténtalo de nuevo.",
+  backToCourse: "Volver al curso",
+  retake: "Repetir la prueba",
+};
+
+const BY_LOCALE: Record<VariantLocale, VariantStrings> = { en, pl, zh, pt, es };
 
 export const variantStrings = (lang: string | null | undefined): VariantStrings => BY_LOCALE[trainingLocale(lang)];
 

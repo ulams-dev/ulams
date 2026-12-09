@@ -1,10 +1,26 @@
 /**
  * Interface strings of "my training, certificates and skills" (account pages, the finish page and the
- * `<ulams-certificate-badge>` widget) in English, Polish and Simplified Chinese. Course titles, skill
- * names and every other API text are never translated here. Plural forms go through `Intl.PluralRules`
- * (Polish has `one`, `few`, `many`).
+ * `<ulams-certificate-badge>` widget) in English, Polish, Simplified Chinese, Brazilian Portuguese and Latin
+ * American Spanish. Course titles, skill names and every other API text are never translated here. Plural
+ * forms go through `Intl.PluralRules` (Polish has `one`, `few`, `many`; Portuguese and Spanish have `one`,
+ * `many`, `other`).
  */
-export type TrainingLocale = "en" | "pl" | "zh";
+
+/**
+ * The languages of the learner interface, declared once: every learner strings table, the page language and the
+ * catalogue's `locale` prop follow this list. The codes are two-letter: `zh` is Simplified Chinese, `pt` is
+ * Brazilian Portuguese and `es` is Latin American Spanish. The region appears only at the edges (`INTL_LOCALE`,
+ * `langTag`). The product landing has its own list (front/web/src/i18n/locales.ts).
+ */
+export const LEARNER_LOCALES = ["en", "pl", "zh", "pt", "es"] as const;
+
+export type TrainingLocale = (typeof LEARNER_LOCALES)[number];
+
+/** The `Intl` locale of each interface language, for the dates of the learner pages. */
+export const INTL_LOCALE: Record<TrainingLocale, string> = { en: "en-GB", pl: "pl-PL", zh: "zh-CN", pt: "pt-BR", es: "es-419" };
+
+/** The tag for a `lang` attribute: `pt` is `pt-BR` and `es` is `es-419`; any other value stays as it is. */
+export const langTag = (locale: string): string => (locale === "pt" || locale === "es" ? INTL_LOCALE[locale] : locale);
 
 export type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
@@ -416,12 +432,206 @@ const zh: TrainingStrings = {
   badgeLabel: "证书：{status}，{course}",
 };
 
-const BY_LOCALE: Record<TrainingLocale, TrainingStrings> = { en, pl, zh };
+const pt: TrainingStrings = {
+  accountTrainingLink: "Meus treinamentos",
+  accountCertificatesLink: "Certificados",
+  accountSkillsLink: "Habilidades",
+  accountTeamLink: "Minha equipe",
+  summaryDue: { one: "{n} treinamento com prazo neste mês", many: "{n} treinamentos com prazo neste mês", other: "{n} treinamentos com prazo neste mês" },
+  summaryOverdue: { one: "{n} treinamento atrasado", many: "{n} treinamentos atrasados", other: "{n} treinamentos atrasados" },
+  summaryCertificates: { one: "Certificados: {n}", many: "Certificados: {n}", other: "Certificados: {n}" },
+  summarySkills: { one: "Habilidades: {n}", many: "Habilidades: {n}", other: "Habilidades: {n}" },
+  summaryNothingDue: "Você não tem treinamento obrigatório pendente.",
+  trainingTitle: "Meus treinamentos",
+  trainingLead: "Cursos que você deve concluir, suas trilhas de aprendizagem e os certificados que você obteve.",
+  requiredHeading: "Treinamentos obrigatórios",
+  requiredEmpty: "Nenhum treinamento obrigatório. Os cursos que você deve concluir aparecem aqui.",
+  statusAssigned: "Atribuído",
+  statusDueSoon: "Vence em breve",
+  statusOverdue: { one: "{n} dia de atraso", many: "{n} dias de atraso", other: "{n} dias de atraso" },
+  statusCompleted: "Concluído",
+  statusCancelled: "Cancelado",
+  dueOn: "Prazo: {date}",
+  noDueDate: "Sem prazo",
+  completedOn: "Concluído em {date}",
+  start: "Começar",
+  cont: "Continuar",
+  review: "Revisar",
+  viewCertificate: "Ver certificado",
+  policyChanged: "A política “{policy}” mudou (versão {version}). Seu certificado anterior foi substituído: {kind}.",
+  policyKindExam: "faça a prova",
+  policyKindCourse: "refaça o curso",
+  policyWhatChanged: "O que mudou: {summary}",
+  pathsHeading: "Trilhas de aprendizagem",
+  pathsEmpty: "Você não está em nenhuma trilha de aprendizagem. As trilhas das quais você participa aparecem aqui.",
+  stepDone: "Concluído",
+  stepAvailable: "Disponível",
+  stepLocked: "Bloqueado",
+  unlocksAfter: "Desbloqueia ao concluir: {courses}",
+  pathCompleted: "Trilha concluída",
+  pathProgress: "Etapas concluídas: {done} de {total}",
+  loadFailed: "Não foi possível carregar este conteúdo agora.",
+  retry: "Tente novamente",
+  certificatesHeading: "Certificados",
+  certificatesEmpty: "Nenhum certificado ainda. Você recebe um ao concluir um curso que emite certificados.",
+  issued: "Emitido",
+  validUntil: "Válido até",
+  doesNotExpire: "Não expira",
+  courseVersion: "Versão do curso",
+  certValid: "Válido",
+  certExpiring: { one: "Expira em {n} dia", many: "Expira em {n} dias", other: "Expira em {n} dias" },
+  certExpired: "Expirado",
+  certRevoked: "Revogado em {date}",
+  download: "Baixar PDF",
+  downloadLabel: "Baixar o PDF de {title}",
+  verify: "Verificar",
+  copyBadge: "Copiar código do selo",
+  badgeCopied: "Código do selo copiado.",
+  badgeCopyFailed: "Não foi possível copiar. Selecione e copie o código abaixo.",
+  badgeCodeLabel: "Código do selo para colar na sua própria página",
+  skillsTitle: "Minhas habilidades",
+  skillsLead: "Habilidades confirmadas pelos cursos que você concluiu. Uma habilidade expira quando expira o certificado que a comprova.",
+  skillsEmpty: "Nenhuma habilidade ainda. Conclua um curso para obter as habilidades dele.",
+  skillsBrowse: "Explorar os cursos",
+  earnedOn: "Obtida em {date}",
+  lapsesOn: "Expira em {date}",
+  doesNotLapse: "Não expira",
+  provenBy: "Comprovada por",
+  skillsOther: "Outras habilidades",
+  teamTitle: "Minha equipe",
+  teamLead: "Treinamentos obrigatórios das pessoas que se reportam a você. Os treinamentos atrasados aparecem primeiro.",
+  teamEmpty: "Nenhum treinamento encontrado. As pessoas que se reportam a você aparecem aqui quando tiverem treinamento obrigatório.",
+  filterLabel: "Status",
+  filterAll: "Todos",
+  filterOverdue: "Atrasado",
+  filterApply: "Aplicar",
+  learner: "Aluno",
+  course: "Curso",
+  status: "Status",
+  due: "Prazo",
+  teamOverdueFirst: "Os treinamentos atrasados aparecem primeiro.",
+  finishCertificate: "Seu certificado",
+  finishIssuedTo: "Emitido para",
+  finishPreview: "Prévia do certificado",
+  finishPreviewNote: "Prévia: conclua todos os tópicos para recebê-lo",
+  finishNotIssued: "Se este curso emitir um certificado, ele aparecerá em Meus treinamentos assim que estiver pronto.",
+  breadcrumbHome: "Meu aprendizado",
+  badgeLoading: "Verificando o certificado…",
+  badgeFailed: "Não foi possível verificar o certificado agora.",
+  badgeUnknown: "Este ID de certificado não foi encontrado.",
+  badgeMissingId: "Adicione um certificate-id para exibir um certificado.",
+  badgeHolder: "Titular",
+  badgeCourse: "Curso",
+  badgeIssued: "Emitido",
+  badgeExpires: "Válido até",
+  badgeRevokedOn: "Revogado em",
+  badgeVerifyLink: "Verificar este certificado",
+  badgeLabel: "Certificado: {status}, {course}",
+};
 
-/** `pl` or `zh` when the language tag starts with that code, else `en`. */
+const es: TrainingStrings = {
+  accountTrainingLink: "Mis capacitaciones",
+  accountCertificatesLink: "Certificados",
+  accountSkillsLink: "Habilidades",
+  accountTeamLink: "Mi equipo",
+  summaryDue: { one: "{n} capacitación vence este mes", many: "{n} capacitaciones vencen este mes", other: "{n} capacitaciones vencen este mes" },
+  summaryOverdue: { one: "{n} capacitación atrasada", many: "{n} capacitaciones atrasadas", other: "{n} capacitaciones atrasadas" },
+  summaryCertificates: { one: "{n} certificado", many: "{n} certificados", other: "{n} certificados" },
+  summarySkills: { one: "{n} habilidad", many: "{n} habilidades", other: "{n} habilidades" },
+  summaryNothingDue: "No tienes capacitaciones obligatorias pendientes.",
+  trainingTitle: "Mis capacitaciones",
+  trainingLead: "Cursos que te asignaron, tus rutas de aprendizaje y los certificados que obtuviste.",
+  requiredHeading: "Capacitaciones obligatorias",
+  requiredEmpty: "No hay capacitaciones obligatorias. Los cursos que te asignen aparecerán aquí.",
+  statusAssigned: "Asignada",
+  statusDueSoon: "Vence pronto",
+  statusOverdue: { one: "{n} día de retraso", many: "{n} días de retraso", other: "{n} días de retraso" },
+  statusCompleted: "Completada",
+  statusCancelled: "Cancelada",
+  dueOn: "Fecha límite: {date}",
+  noDueDate: "Sin fecha límite",
+  completedOn: "Completada el {date}",
+  start: "Comenzar",
+  cont: "Continuar",
+  review: "Repasar",
+  viewCertificate: "Ver certificado",
+  policyChanged: "La política “{policy}” cambió (versión {version}). Tu certificado anterior fue reemplazado: {kind}.",
+  policyKindExam: "realiza el examen",
+  policyKindCourse: "vuelve a tomar el curso",
+  policyWhatChanged: "Qué cambió: {summary}",
+  pathsHeading: "Rutas de aprendizaje",
+  pathsEmpty: "No estás en ninguna ruta de aprendizaje. Las rutas en las que participes aparecerán aquí.",
+  stepDone: "Completado",
+  stepAvailable: "Disponible",
+  stepLocked: "Bloqueado",
+  unlocksAfter: "Se desbloquea al completar: {courses}",
+  pathCompleted: "Ruta completada",
+  pathProgress: "Pasos completados: {done} de {total}",
+  loadFailed: "No se pudo cargar en este momento.",
+  retry: "Inténtalo de nuevo",
+  certificatesHeading: "Certificados",
+  certificatesEmpty: "Todavía no tienes certificados. Recibirás uno al terminar un curso que emita certificados.",
+  issued: "Emitido",
+  validUntil: "Válido hasta",
+  doesNotExpire: "No vence",
+  courseVersion: "Versión del curso",
+  certValid: "Válido",
+  certExpiring: { one: "Vence en {n} día", many: "Vence en {n} días", other: "Vence en {n} días" },
+  certExpired: "Vencido",
+  certRevoked: "Revocado el {date}",
+  download: "Descargar PDF",
+  downloadLabel: "Descargar el PDF de {title}",
+  verify: "Verificar",
+  copyBadge: "Copiar código de la insignia",
+  badgeCopied: "Código de la insignia copiado.",
+  badgeCopyFailed: "No se pudo copiar. Selecciona el código de abajo y cópialo.",
+  badgeCodeLabel: "Código de la insignia para pegar en tu propia página",
+  skillsTitle: "Mis habilidades",
+  skillsLead: "Habilidades confirmadas por los cursos que completaste. Una habilidad vence junto con el certificado que la acredita.",
+  skillsEmpty: "Todavía no tienes habilidades registradas. Completa un curso para obtener las habilidades que acredita.",
+  skillsBrowse: "Explorar los cursos",
+  earnedOn: "Obtenida el {date}",
+  lapsesOn: "Vence el {date}",
+  doesNotLapse: "No vence",
+  provenBy: "Acreditada por",
+  skillsOther: "Otras habilidades",
+  teamTitle: "Mi equipo",
+  teamLead: "Capacitaciones obligatorias de las personas a tu cargo. Las capacitaciones atrasadas aparecen primero.",
+  teamEmpty: "No hay capacitaciones que coincidan. Las personas a tu cargo aparecerán aquí cuando tengan capacitaciones obligatorias.",
+  filterLabel: "Estado",
+  filterAll: "Todos",
+  filterOverdue: "Atrasada",
+  filterApply: "Aplicar",
+  learner: "Estudiante",
+  course: "Curso",
+  status: "Estado",
+  due: "Fecha límite",
+  teamOverdueFirst: "Las capacitaciones atrasadas aparecen primero.",
+  finishCertificate: "Tu certificado",
+  finishIssuedTo: "Otorgado a",
+  finishPreview: "Vista previa del certificado",
+  finishPreviewNote: "Vista previa: termina todos los temas para recibirlo",
+  finishNotIssued: "Si este curso emite un certificado, aparecerá en Mis capacitaciones en cuanto esté listo.",
+  breadcrumbHome: "Mi aprendizaje",
+  badgeLoading: "Verificando el certificado…",
+  badgeFailed: "No se pudo verificar el certificado en este momento.",
+  badgeUnknown: "No se encontró este ID de certificado.",
+  badgeMissingId: "Agrega un certificate-id para mostrar un certificado.",
+  badgeHolder: "Titular",
+  badgeCourse: "Curso",
+  badgeIssued: "Emitido",
+  badgeExpires: "Válido hasta",
+  badgeRevokedOn: "Revocado el",
+  badgeVerifyLink: "Verificar este certificado",
+  badgeLabel: "Certificado: {status}, {course}",
+};
+
+const BY_LOCALE: Record<TrainingLocale, TrainingStrings> = { en, pl, zh, pt, es };
+
+/** One of `LEARNER_LOCALES` when the language tag starts with that code (`pt-BR`, `es_MX`), else `en`. */
 export function trainingLocale(lang: string | null | undefined): TrainingLocale {
   const code = (lang ?? "").toLowerCase().split(/[-_]/)[0] ?? "";
-  return code === "pl" || code === "zh" ? code : "en";
+  return (LEARNER_LOCALES as readonly string[]).includes(code) ? (code as TrainingLocale) : "en";
 }
 
 export const trainingStrings = (lang: string | null | undefined): TrainingStrings => BY_LOCALE[trainingLocale(lang)];
@@ -440,5 +650,5 @@ export function formatDate(locale: TrainingLocale, iso: string | null | undefine
   if (!iso) return "";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : locale === "pl" ? "pl-PL" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat(INTL_LOCALE[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
 }

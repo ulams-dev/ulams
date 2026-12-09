@@ -513,12 +513,18 @@ html.is-navigating body {
   letter-spacing: 0.06em;
   text-transform: none;
 }
-/* Polish: long words wrap with hyphens inside narrow cards and lists instead of overflowing them */
+/* Polish, Portuguese and Spanish: long words wrap with hyphens inside narrow cards and lists instead of overflowing them */
 :lang(pl) li,
-:lang(pl) .u-card p {
+:lang(pl) .u-card p,
+:lang(pt) li,
+:lang(pt) .u-card p,
+:lang(es) li,
+:lang(es) .u-card p {
   hyphens: auto;
 }
-:lang(pl) {
+:lang(pl),
+:lang(pt),
+:lang(es) {
   overflow-wrap: break-word;
 }
 

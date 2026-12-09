@@ -23,7 +23,7 @@ class SeedTenantDemoCommand extends Command
         {--name= : Display name, stored as global.companyName}
         {--theme= : Front theme preset key, stored as theme.theme}
         {--accent= : Accent colour, stored as theme.accent}
-        {--language= : Default language of the account pages and of courses without one (en, pl or zh), stored as global.language; without it an existing value is kept, else en}
+        {--language= : Default language of the account pages and of courses without one (en, pl, zh, pt or es), stored as global.language; without it an existing value is kept, else en}
         {--front-url= : Stored as global.frontURL}
         {--email-domain= : Domain of the demo e-mail addresses}';
 

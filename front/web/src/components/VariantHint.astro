@@ -6,6 +6,7 @@
  */
 import { fill, variantStrings } from "@ulams/ui/variant-strings";
 import type { UiLocale } from "@ulams/ui/i18n";
+import { langTag } from "@ulams/ui/training-strings";
 import type { HintView } from "../lib/variants.ts";
 
 interface Props {
@@ -16,7 +17,7 @@ interface Props {
 }
 const { hint, courseId, locale, next } = Astro.props;
 const t = variantStrings(locale);
-const lang = locale === "en" ? undefined : locale;
+const lang = locale === "en" ? undefined : langTag(locale);
 ---
 
 <section class="u-variant-hint" role="status" aria-labelledby="variant-hint-title" lang={lang} data-variant-hint>

@@ -1,9 +1,11 @@
 /**
- * Interface strings of the code exercise lesson (ADR 0170) in English, Polish and Simplified Chinese. The
- * element runs in the browser, so the language comes from the element's `lang` attribute or the page's
- * `<html lang>`; without a match, English. The task text, file names, test names and the messages of
- * failed tests come from the exercise and are never translated here.
+ * Interface strings of the code exercise lesson (ADR 0170) in English, Polish, Simplified Chinese, Brazilian
+ * Portuguese and Latin American Spanish. The element runs in the browser, so the language comes from the
+ * element's `lang` attribute or the page's `<html lang>`; without a match, English. The task text, file
+ * names, test names and the messages of failed tests come from the exercise and are never translated here.
  */
+import type { TrainingLocale } from "./training-strings.ts";
+
 export interface CodeStrings {
   task: string;
   files: string;
@@ -157,7 +159,81 @@ const zh: CodeStrings = {
   draftRestored: "已恢复你之前的修改。",
 };
 
-const BY_LANGUAGE: Record<string, CodeStrings> = { en, pl, zh };
+const pt: CodeStrings = {
+  task: "Tarefa",
+  files: "Seu código",
+  fileLabel: "Código do arquivo {path}",
+  tests: "Testes",
+  testsHint: "Estes testes são executados no seu navegador quando você pressiona “Executar testes”. Você pode lê-los, mas não alterá-los aqui.",
+  run: "Executar testes",
+  running: "Executando os testes…",
+  reset: "Recomeçar",
+  resetConfirm: "Recomeçar e perder suas alterações em todos os arquivos?",
+  resetYes: "Sim, recomeçar",
+  resetKeep: "Manter meu código",
+  resetDone: "Seu código voltou ao ponto de partida.",
+  shortcut: "No editor, pressione Ctrl+Enter (Command+Enter no Mac) para executar os testes. Pressione Tab para ir ao próximo elemento; o editor não bloqueia o teclado.",
+  results: "Resultados",
+  noResults: "Execute os testes para ver os resultados aqui.",
+  loading: "Iniciando o ambiente de execução…",
+  unavailable: "Não foi possível iniciar o ambiente de execução, então os testes não podem ser executados aqui. Você ainda pode ler a tarefa e editar seu código.",
+  summaryPartial: "Testes que passaram: {passed} de {total}.",
+  summaryAll: "Todos os testes passaram: {total} de {total}.",
+  passed: "Passou",
+  failed: "Falhou",
+  error: "Erro",
+  buildError: "Não foi possível compilar seu código:",
+  timeout: "Os testes demoraram demais e foram interrompidos. Verifique se há algum loop infinito.",
+  stopped: "A execução dos testes foi interrompida.",
+  noTests: "Nenhum teste foi executado.",
+  output: "Saída do console",
+  outputCut: "A saída foi cortada.",
+  saved: "Tentativa {n} salva.",
+  notSaved: "Não foi possível salvar o resultado. Execute os testes outra vez para tentar novamente.",
+  practiceNote: "Este exercício é para praticar: o resultado fica no seu histórico de tentativas e conta para o seu progresso, mas não para o certificado.",
+  attempts: "Tentativas até agora: {n}. Melhor pontuação: {best}%.",
+  completed: "Você concluiu este exercício.",
+  draftRestored: "Suas alterações anteriores foram restauradas.",
+};
+
+const es: CodeStrings = {
+  task: "La tarea",
+  files: "Tu código",
+  fileLabel: "Código de {path}",
+  tests: "Las pruebas",
+  testsHint: "Estas pruebas se ejecutan en tu navegador cuando presionas “Ejecutar pruebas”. Puedes leerlas, pero no cambiarlas aquí.",
+  run: "Ejecutar pruebas",
+  running: "Ejecutando las pruebas…",
+  reset: "Empezar de nuevo",
+  resetConfirm: "¿Empezar de nuevo y perder tus cambios en todos los archivos?",
+  resetYes: "Sí, empezar de nuevo",
+  resetKeep: "Conservar mi código",
+  resetDone: "Tu código volvió al punto de partida.",
+  shortcut: "En el editor, presiona Ctrl+Enter (Comando+Enter en una Mac) para ejecutar las pruebas. Presiona Tab para pasar al siguiente elemento; el editor no retiene el foco del teclado.",
+  results: "Resultados",
+  noResults: "Ejecuta las pruebas para ver los resultados aquí.",
+  loading: "Iniciando el entorno de ejecución…",
+  unavailable: "No se pudo iniciar el entorno de ejecución, así que las pruebas no pueden ejecutarse aquí. Aún puedes leer la tarea y editar tu código.",
+  summaryPartial: "Pruebas superadas: {passed} de {total}.",
+  summaryAll: "Se superaron todas las pruebas: {total} de {total}.",
+  passed: "Superada",
+  failed: "Fallida",
+  error: "Error",
+  buildError: "No se pudo compilar tu código:",
+  timeout: "Las pruebas tardaron demasiado y se detuvieron. Busca un bucle que nunca termine.",
+  stopped: "Se detuvo la ejecución de las pruebas.",
+  noTests: "No se ejecutó ninguna prueba.",
+  output: "Salida de la consola",
+  outputCut: "La salida se recortó.",
+  saved: "Intento {n} guardado.",
+  notSaved: "No se pudo guardar el resultado. Vuelve a ejecutar las pruebas para intentarlo de nuevo.",
+  practiceNote: "Es un ejercicio de práctica: el resultado se guarda con tus intentos y suma a tu progreso, pero no cuenta para obtener un certificado.",
+  attempts: "Intentos hasta ahora: {n}. Mejor puntuación: {best}%.",
+  completed: "Completaste este ejercicio.",
+  draftRestored: "Se restauraron tus cambios anteriores.",
+};
+
+const BY_LANGUAGE: Record<string, CodeStrings> = { en, pl, zh, pt, es } satisfies Record<TrainingLocale, CodeStrings>;
 
 export function codeStrings(lang: string | null | undefined): CodeStrings {
   const code = (lang ?? "").toLowerCase().split("-")[0] ?? "";

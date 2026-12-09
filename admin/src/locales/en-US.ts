@@ -949,6 +949,8 @@ export default {
   'Settings.defaultLanguage.en': 'English',
   'Settings.defaultLanguage.pl': 'Polish (polski)',
   'Settings.defaultLanguage.zh': 'Chinese (中文)',
+  'Settings.defaultLanguage.pt': 'Portuguese (Brazil)',
+  'Settings.defaultLanguage.es': 'Spanish (Latin America)',
   consultation_term_date: 'Consultation term',
   meeting_link: 'Meeting link',
   logs: 'Logs',
