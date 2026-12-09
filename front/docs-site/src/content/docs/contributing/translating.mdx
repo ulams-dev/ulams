@@ -1,6 +1,6 @@
 ---
 title: Translating the interface
-description: Where the interface strings of the learner pages live, how the Polish and Chinese tables are kept in step with English, how to add or fix a translation, and the checks that fail when a key or placeholder is missing.
+description: Where the interface strings of the learner pages live, how the Polish, Chinese, Portuguese and Spanish tables are kept in step with English, how to add or fix a translation, how to add a language, and the checks that fail when a key or placeholder is missing.
 sidebar:
   order: 6
 modules:
@@ -10,12 +10,32 @@ modules:
 
 import { Aside } from "@astrojs/starlight/components";
 
-The learner pages of the reference frontend are available in English, Polish and Simplified Chinese.
-This page is for translators and for developers who add a string.
+The learner pages of the reference frontend are available in English, Polish, Simplified Chinese,
+Brazilian Portuguese and Latin American Spanish. This page is for translators and for developers who
+add a string or a language.
+
+## Languages
+
+| Code | Language | `<html lang>` |
+|---|---|---|
+| `en` | English | `en` |
+| `pl` | Polish | `pl` |
+| `zh` | Simplified Chinese | `zh` |
+| `pt` | Brazilian Portuguese | `pt-BR` |
+| `es` | Latin American Spanish | `es-419` |
+
+The list is declared once, as `LEARNER_LOCALES` in `front/ui/src/lib/training-strings.ts`. The codes
+are two-letter: `pt` is Brazilian Portuguese and `es` is Latin American Spanish, the same way `zh` is
+Simplified Chinese. The region appears only where a browser or a library needs it: in `lang`
+attributes (`langTag`), in dates (`INTL_LOCALE`) and in the language sent to H5P. A course in European
+Portuguese (`pt-PT`) or in the Spanish of Spain (`es-ES`) gets the `pt` or `es` interface. The product
+landing has its own, shorter list of languages
+([ADR 0096](/decisions/0096-landing-languages-polish-and-chinese/)); see
+[ADR 0200](/decisions/0200-learner-interface-in-brazilian-portuguese-and-latin-american-spanish/).
 
 ## Where the strings are
 
-Every table has the same shape in three languages and lives in `front/ui/src/lib`:
+Every table has the same shape in the five languages and lives in `front/ui/src/lib`:
 
 | File | Used by |
 |---|---|
@@ -23,6 +43,8 @@ Every table has the same shape in three languages and lives in `front/ui/src/lib
 | `account-strings.ts` | Sign-in, the account page, "My tokens" |
 | `training-strings.ts` | Training, certificates, skills, the team view |
 | `tutor-strings.ts` | The course tutor panel |
+| `variant-strings.ts` | The variant picker, the hint to switch variant, the placement check |
+| `code-exercise-strings.ts` | Code exercise lessons (`<ulams-code-exercise>`) |
 | `i18n.ts` | Catalogue components (landing, extra help, lesson view, reflection) |
 | `accessibility-strings.ts` | The accessibility statement |
 
@@ -35,7 +57,13 @@ the closest `lang` attribute, so a card in another language translates itself.
 
 - **Placeholders** such as `{n}` and `{title}` stay exactly as in English. Their position can change.
 - **Plurals** are objects with the forms the language needs: English `one` and `other`, Polish `one`,
-  `few`, `many` and `other`, Chinese only `other`. The table picks the form with `Intl.PluralRules`.
+  `few`, `many` and `other`, Portuguese and Spanish `one`, `many` and `other`, Chinese only `other`.
+  The table picks the form with `Intl.PluralRules`. In Portuguese and Spanish `many` is only picked
+  for numbers such as 1 000 000 and can repeat the `other` text, but it must be there. Portuguese puts
+  0 under `one`, Spanish under `other`: prefer wordings that read well for 0 and 1.
+- **Portuguese and Spanish** are written for Brazil and for Latin America as a whole: Portuguese uses
+  `você` and Brazilian words (tela, arquivo, celular, usuário); Spanish uses `tú`, never `vosotros` or
+  `vos`, and words understood across Latin America (computadora, celular, archivo).
 - **Names** (ulams, PDF, SCORM) stay as they are. API text (course titles, quiz questions, reasons) is
   never in these tables.
 - **No new English in a page.** A template or element that holds a visible literal fails the
@@ -44,18 +72,68 @@ the closest `lang` attribute, so a card in another language translates itself.
 ## Add or fix a string
 
 1. Change the English text in the table and add the key to the `PlayerStrings` (or the matching)
-   interface. The compiler then points at the Polish and Chinese tables.
-2. Write both translations in the same commit.
+   interface. The compiler then points at the tables of the other languages.
+2. Write the translations for every language in the same commit.
 3. Run `corepack yarn workspace @ulams/ui test` and `corepack yarn workspace @ulams/web test`. The
    parity tests fail on a missing key, an empty text, a missing plural form or a different set of
    placeholders.
 4. Look at the page in the language. The accessibility suite (`yarn workspace @ulams/web test:a11y`)
-   opens the main screens in all three languages, light and dark, at desktop and 360 px width.
+   opens the main screens in every language that has a mock tenant (all five today), light and
+   dark, at desktop and 360 px width.
+
+## Add a language
+
+The compiler finds the tables once the code is in `LEARNER_LOCALES`, but several places only fail at
+run time, by falling back to English. Go through all of them:
+
+1. **The list.** Add the two-letter code to `LEARNER_LOCALES` and its `Intl` locale to `INTL_LOCALE`
+   (`front/ui/src/lib/training-strings.ts`). When the `lang` attribute needs a region, add it to
+   `langTag` in the same file. `TrainingLocale`, `UiLocale` and the date of the notices follow.
+2. **The tables.** Add a table for the code to each of the eight files above, with every plural form
+   the language needs. `tutor-strings.ts` and `code-exercise-strings.ts` check theirs with
+   `satisfies Record<TrainingLocale, …>`.
+3. **The accessibility statement** names the interface languages: add the new one to that sentence in
+   every language of `accessibility-strings.ts`.
+4. **Course languages.** In `front/web/src/lib/locale.ts`, add the English and the native names of the
+   language (lowercase) to `NAMES`, so a course can name its language instead of giving the code. The
+   supported codes come from `LEARNER_LOCALES`.
+5. **"My tokens" dates.** Add the locale to the date map of `front/web/src/lib/tokens.ts`.
+6. **H5P.** Check the `language` that `front/ui/src/components/H5PFrame.astro` sends to the H5P
+   service. The service lowercases it, tries an exact match and then drops a region made of letters
+   only: `pt-br` falls back to a library's `pt`, a region of digits such as `419` never falls back.
+7. **Hyphenation.** For a language with long words, add it to the `:lang()` hyphenation rules in
+   `front/ui/src/styles/base.css`, and check narrow cards at 360 px.
+8. **The catalogue manifests.** `front/ui/src/registry.ts` takes the `locale` values from
+   `LEARNER_LOCALES`; a value outside them makes the extra help card and the lesson view fall back
+   to plain text. Regenerate the manifests with `corepack yarn workspace @ulams/ui page-manifest` and
+   `corepack yarn workspace @ulams/ui remediation-manifest` (four files, the front and the API copies)
+   and commit them; never edit them by hand. `corepack yarn workspace @ulams/ui test` fails on a stale
+   manifest.
+9. **The API.** Add the code to `VALUES` in `api/packages/settings/src/Support/DefaultLanguage.php`
+   (two-letter only) and to `DefaultLanguageTest`, update the `--language` help of
+   `ulams:tenant:seed-demo` (`SeedTenantDemoCommand`), and translate the reasons of the extra help card
+   into `api/packages/learner-insights/resources/lang/<code>/insights.php`.
+10. **The admin panel.** Add the code to the **Default language** select
+    (`admin/src/pages/Settings/components/ModalForm.tsx`) and its label
+    `Settings.defaultLanguage.<code>` to `admin/src/locales/en-US.ts` and `pl-PL.ts`.
+11. **The tests.** The parity tests go through `LEARNER_LOCALES` on their own; add resolver cases for
+    the region tags of the language and a date sample. For the accessibility suite, add a light and a
+    dark mock tenant in `front/web/tests/mock-api/server.mjs` (and in its `LANGUAGELESS` set), their
+    names in `ULAMS_DEMO_TENANTS` in `front/web/playwright.a11y.config.ts`, and a row in
+    `front/web/tests/a11y/languages.a11y.spec.ts`.
+12. **The docs.** This page, [Default language](/operators/language/) and the pages that list the
+    interface languages (learner accessibility, extra help, my training, the operator accessibility
+    statement, course versions, web components), plus an ADR for the choice of region.
+
+Leave the product landing alone: its languages (`front/web/src/i18n/locales.ts`, the `i18n` block of
+`front/web/astro.config.mjs` and the path prefixes of `pageLocale`) are a separate decision.
 
 ## Review
 
-New Polish and Chinese strings need a review by a native speaker before they count as final. List
-the new strings in the pull request so the reviewer can read them in one place.
+New strings in every language other than English need a review by a native speaker before they count
+as final. The Polish, Chinese, Portuguese and Spanish tables have not had that review yet: treat them
+as a draft until it is done (an owner action in the roadmap). List the new strings in the pull request
+so the reviewer can read them in one place.
 
 <Aside>
 Not translated yet: interactive lessons, practice activities, the studio, certificate verification,

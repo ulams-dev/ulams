@@ -100,7 +100,7 @@ request. See [Course tutor settings](/admin/tutor/#streamed-answers).
 | `topic-id` | The lesson that is open; its content is added to the search | none |
 | `api-url`, `token` | As for the other widgets | `/bff` |
 | `learn-href` | Link template of the citations | `/learn/{course}/{topic}` |
-| `lang` | Interface language: `en`, `pl` or `zh` | the page language |
+| `lang` | Interface language: `en`, `pl`, `zh`, `pt` or `es` | the page language |
 
 The element asks `GET /api/tutor/courses/{course}/status` first and stays hidden when the tutor or AI
 is switched off for the tenant, or the learner may not attend the course. The panel script
@@ -135,7 +135,7 @@ copies the snippet with the certificate id filled in:
 | `certificate-id` | The public certificate id (required) | none |
 | `api-url` | Tenant API origin (required outside the API's own origin) | none |
 | `verify-href` | Link template, `{id}` is replaced; relative and `http(s)` only | `/certificates/verify/{id}` |
-| `lang` | Interface language: `en`, `pl` or `zh` | the page language |
+| `lang` | Interface language: `en`, `pl`, `zh`, `pt` or `es` | the page language |
 
 The holder name is shown when the verification endpoint returns it (it does today). A bundler can
 import `@ulams/ui/elements/certificate-badge.ts` (or `widgets.ts`, which registers all widgets)

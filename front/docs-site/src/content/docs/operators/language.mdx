@@ -1,6 +1,6 @@
 ---
 title: Default language
-description: Choosing the interface language of an academy - the tenant default language setting, which learner pages follow the course and which follow the default, and what is translated into Polish and Chinese.
+description: Choosing the interface language of an academy - the tenant default language setting, which learner pages follow the course and which follow the default, and what is translated into Polish, Chinese, Portuguese and Spanish.
 sidebar:
   order: 14
 modules:
@@ -12,9 +12,9 @@ modules:
 
 import { Aside } from "@astrojs/starlight/components";
 
-Each academy (tenant) has a **default language**: `en` (English), `pl` (Polish) or `zh` (Simplified
-Chinese). It is the public setting `global.language`, and the learner web app reads it from
-`GET /api/settings` on every request.
+Each academy (tenant) has a **default language**: `en` (English), `pl` (Polish), `zh` (Simplified
+Chinese), `pt` (Brazilian Portuguese) or `es` (Latin American Spanish). It is the public setting
+`global.language`, and the learner web app reads it from `GET /api/settings` on every request.
 
 ## What it decides
 
@@ -28,9 +28,12 @@ content and are never translated by the app.
 | Account, "My learning", sign-in, training and skills pages | The default language |
 | Anything in another language | Content in a language the app has no interface for (for example a German course) is shown with English around it and marked with its own `lang`, so screen readers pronounce it correctly |
 
-The course language is the `language` field of the course (`pl`, `pl-PL`, `Polish`, `zh`, `Chinese`).
-The page's `<html lang>` always matches the interface language, and a course title or text in another
-language is marked with its own `lang` attribute (WCAG 3.1.2).
+The course language is the `language` field of the course (`pl`, `pl-PL`, `Polish`, `zh`, `Chinese`,
+`pt`, `pt-BR`, `Portuguese`, `es`, `es-419`, `Spanish`). Only the first part of a code counts, so a
+course in European Portuguese (`pt-PT`) or in the Spanish of Spain (`es-ES`) gets the Brazilian
+Portuguese or the Latin American Spanish interface. The page's `<html lang>` always matches the
+interface language (`pt-BR` and `es-419` for Portuguese and Spanish), and a course title or text in
+another language is marked with its own `lang` attribute (WCAG 3.1.2).
 
 <Aside>
 The landing page of a tenant is a document of its own and is written in the language you write it in.
@@ -41,17 +44,17 @@ document.
 ## Set it
 
 In the admin panel open **Settings → global** and edit `language`; the form offers a **Default
-language** select (English, Polish, Chinese) and the help text "Account pages and courses without a
-language use this language." Or use the CLI:
+language** select (English, Polish, Chinese, Portuguese (Brazil), Spanish (Latin America)) and the
+help text "Account pages and courses without a language use this language." Or use the CLI:
 
 ```bash
 ulams settings set global.language pl
 ```
 
-The API accepts only `en`, `pl` and `zh` and answers `422` for anything else (`de`, `pl-PL`, `PL`),
-because the learner app would silently fall back to English. Only administrators can write the
-setting; it lives in the tenant's own database like every other setting, so one academy's language
-never reaches another.
+The API accepts only the two-letter codes `en`, `pl`, `zh`, `pt` and `es` and answers `422` for
+anything else (`de`, `pl-PL`, `pt-BR`, `es-419`, `PL`), because the learner app would silently fall
+back to English. Only administrators can write the setting; it lives in the tenant's own database like
+every other setting, so one academy's language never reaches another.
 
 A new tenant gets `en`. To seed another language, pass it to the demo seeder:
 
@@ -64,11 +67,12 @@ in the admin panel.
 
 ## What is translated
 
-Polish and Chinese interface strings exist for the lesson player (program, progress, previous and next,
-mark as complete, downloads), the course page (header, facts, program, purchase card), the quiz (every
-question type, timer, result and review), the finish page, "Living Course" notices, the account page
-(including "My tokens"), and sign-in. Strings of other pages stay English until they are translated;
-see [Translating the interface](/contributing/translating/) for the list and how to help.
+Polish, Chinese, Portuguese and Spanish interface strings exist for the lesson player (program,
+progress, previous and next, mark as complete, downloads), the course page (header, facts, program,
+purchase card), the quiz (every question type, timer, result and review), the finish page, "Living
+Course" notices, the account page (including "My tokens"), and sign-in. Strings of other pages stay
+English until they are translated; see [Translating the interface](/contributing/translating/) for the
+list and how to help.
 
-The first translations were written without a native review. Treat them as a draft until the review
-is done.
+The translations were written without a native review, the Portuguese and Spanish ones included.
+Treat them as a draft until the review is done.

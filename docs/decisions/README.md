@@ -150,5 +150,6 @@ The index below is generated from each record's title and `Status:` line: run `n
 | [0197](0197-scorm-playback-regression-harness.md) | SCORM playback is pinned by a browser regression harness with original fixture packages and golden runtime traces | Proposed |
 | [0198](0198-scim-server-visibility-adoption-and-deprovisioning.md) | SCIM server: visibility per provider, adoption by trust, tombstones and content-hash ETags | Proposed |
 | [0199](0199-scim-groups-managed-membership-and-roles-from-groups.md) | SCIM groups: managed groups, provider-visible members and roles from group names | Proposed |
+| [0200](0200-learner-interface-in-brazilian-portuguese-and-latin-american-spanish.md) | Learner interface in Brazilian Portuguese and Latin American Spanish | Proposed |
 
 <!-- END GENERATED: adr-index -->
