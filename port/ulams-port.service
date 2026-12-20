@@ -1,0 +1,14 @@
+[Unit]
+Description=ULAMS Go port loop (tmux session "port")
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=gaming
+WorkingDirectory=/home/gaming/ulams
+ExecStart=/home/gaming/ulams/port/start.sh
+ExecStop=/usr/bin/tmux kill-session -t port
+
+[Install]
+WantedBy=multi-user.target

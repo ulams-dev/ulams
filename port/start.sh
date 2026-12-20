@@ -3,7 +3,7 @@
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 export PATH="$HOME/sdk/go/bin:$HOME/sdk/node/bin:$HOME/go/bin:$PATH"
 tmux kill-session -t port 2>/dev/null
-tmux new-session -d -s port -n loop "port/run.sh"
+tmux new-session -d -s port -n loop "while true; do port/run.sh; sleep 5; done"
 tmux new-window -t port -n status "while true; do python3 port/status.py; sleep 15; done"
 tmux new-window -t port -n www "mkdir -p port/www && python3 -m http.server 4171 --bind 127.0.0.1 -d port/www"
 tmux new-window -t port -n serve "qwen serve --port 4170 --workspace $ROOT"
