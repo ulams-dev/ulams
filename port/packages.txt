@@ -11,8 +11,8 @@ cart
 categories
 cmi5
 code-exercises
-commerce
 commerce-sylius
+commerce
 compliance
 consultation-access
 consultations
@@ -20,8 +20,8 @@ core
 course-access
 course-builder
 course-variants
-courses
 courses-import-export
+courses
 csv-users
 demo
 dictionaries
@@ -51,7 +51,6 @@ permissions
 policy-lifecycle
 przelewy24-php
 questionnaire
-README.md
 reporting
 reports
 scorm
@@ -59,10 +58,10 @@ settings
 shopping-cart
 stationary-events
 tasks
-templates
 templates-email
 templates-pdf
 templates-sms
+templates
 tenancy
 topic-type-gift
 topic-type-layout
@@ -71,7 +70,6 @@ topic-types
 translations
 tutor
 uploads
-versions.json
 video
 vouchers
 webhooks
