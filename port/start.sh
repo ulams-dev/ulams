@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts (or restarts) the tmux session "port": the loop, the status page and the Qwen Code daemon.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
-export PATH="$HOME/sdk/go/bin:$HOME/sdk/node/bin:$HOME/go/bin:$PATH"
+export PATH="$HOME/sdk/go/bin:$HOME/sdk/node/bin:$HOME/go/bin:$HOME/.laravel/bin:$PATH"
 tmux kill-session -t port 2>/dev/null
 tmux new-session -d -s port -n loop "while true; do port/run.sh; sleep 5; done"
 tmux new-window -t port -n status "while true; do python3 port/status.py; sleep 15; done"

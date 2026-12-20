@@ -1,6 +1,6 @@
 # Plan: port the PHP API to Laravel Go, executed by Qwen4 on the gaming PC
 
-Status: **approved by the owner on 2026-12-20** (Wave 0 and the pilot; see ADR 0104). Wave 0 is designed with a stronger model and reviewed by the owner, as recommended in decision 6.
+Status: **approved by the owner on 2026-12-20** (Wave 0 and the pilot; see ADR 0104). Owner decision on 2026-12-20: Qwen4 on the PC does all of it, Wave 0 included, with no other machine involved (this overrides the recommendation in decision 6).
 Written 2026-12-20.
 
 ## 1. Goal and scope
@@ -329,7 +329,7 @@ oracle for fixtures. Kubernetes is not needed on the PC.
 | Laravel Go is a three-week-old beta with breaking changes | Pin the version; upgrade only between waves with the official upgrade skill |
 | Qwen4 does not know the framework | Bundled docs and skills; small tasks; compile and test gates |
 | Local model quality on the large packages | Pilot gate; parked list; optional stronger-model review of parked tasks |
-| Wave 0 mistakes spread to all 62 packages | Owner reviews Wave 0 before the pilot starts (decision 6) |
+| Wave 0 mistakes spread to all 62 packages | Wave 0 is split into small gated tasks with two-tenant isolation tests; the owner can review it at any time on the branch |
 | 30-package cycle | `contracts` package in Wave 0 |
 | LTI 1.3 without a library | Port last; keep on PHP behind Caddy if it fails |
 | No SMTP transport documented | Verify in Wave 0; fall back to SES/Resend or a small SMTP mailer |
@@ -359,6 +359,7 @@ packages, existing tests stay green, H5P and SCORM behaviour unchanged. A Go por
 6. **Wave 0 author.** The request is that Qwen4 does everything. Recommended exception:
    tenancy, the token guard and `contracts` are designed and reviewed with a stronger model
    and the owner, then Qwen4 ports the packages. Errors there multiply by 62.
+   **Decided 2026-12-20: no exception. Qwen4 does Wave 0 too.**
 7. **PC changes** in section 3: approve the `.wslconfig` and the installs.
 8. **Fidelity gate**: is 90% of recorded cases matching on status and JSON shape the right
    pass mark?

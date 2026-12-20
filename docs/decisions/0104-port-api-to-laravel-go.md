@@ -31,8 +31,9 @@ Option 3. The port follows `docs/plans/go-port.md`:
 - Work runs unattended on the gaming PC in small tasks sized for a 250k context window. A task
   that cannot be fixed is parked; the queue never blocks.
 - Wave 0 (tenancy, token guard, the `contracts` package that cuts the 30-package dependency
-  cycle) is designed with a stronger model and reviewed by the owner before packages are ported.
-- A go/no-go gate follows a three-package pilot.
+  cycle) is built by the same local model as the rest, as small gated tasks with two-tenant
+  isolation tests. Nothing in the loop depends on another machine or a hosted model.
+- A report follows a three-package pilot; the loop continues and the owner can stop it.
 
 ## Consequences
 
