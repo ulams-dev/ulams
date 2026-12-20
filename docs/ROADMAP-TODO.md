@@ -103,6 +103,11 @@ small commits → tests → summary.
       EN and PL); MIT for code and CC BY 4.0 for course text; the Interactive topic type is on for every tenant
       with network off
 
+- [x] (2026-12-20) Port the PHP API to Laravel Go, package by package, executed by Qwen4 on the gaming
+      PC with the owner observing; about 90% identical behaviour; database per tenant kept; Wave 0 and
+      a three-package pilot approved, later waves behind a go/no-go gate (ADR 0104,
+      `docs/plans/go-port.md`)
+
 ## Open decisions
 
 - [x] (new) Decision 2026-10-22: the owner decided that everything labelled "Coming" on the public site and in the docs must be
